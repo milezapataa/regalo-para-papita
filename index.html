@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para Papita</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bordo:#852c42;
+    --rosa:#e8a6b5;
+    --claro:#fff4ee;
+    --dorado:#c49a52;
+    --texto:#613344;
+}
+
+body{
+    font-family:'Nunito',Arial,sans-serif;
+    color:var(--texto);
+    min-height:100vh;
+    background:radial-gradient(ellipse at top,#78233f 0%,#53152b 55%,#350c1b 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+}
+
+h1,h2,h3{
+    font-family:'Playfair Display',Georgia,serif;
+    color:var(--bordo);
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+}
+
+button:focus-visible{
+    outline:3px solid var(--dorado);
+    outline-offset:4px;
+}
+
+[hidden]{display:none!important;}
+
+.pantalla{
+    display:none;
+    min-height:100vh;
+    padding:85px 18px 85px;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+}
+
+.pantalla.activa{
+    display:flex;
+    animation:aparecer .5s ease;
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.tarjeta{
+    background:var(--claro);
+    border:2px solid var(--dorado);
+    border-radius:25px;
+    padding:32px 24px;
+    width:100%;
+    max-width:650px;
+    text-align:center;
+    box-shadow:0 10px 35px #25061155;
+    position:relative;
+}
+
+.marco{
+    border:1px solid var(--dorado);
+    border-radius:18px;
+    padding:24px 12px;
+}
+
+h1{
+    font-size:clamp(34px,7vw,65px);
+    line-height:1.2;
+}
+
+h2{
+    font-size:clamp(27px,5vw,42px);
+    margin-bottom:18px;
+}
+
+p{
+    line-height:1.7;
+    margin:12px 0;
+}
+
+.boton{
+    background:var(--bordo);
+    color:white;
+    border-radius:30px;
+    padding:16px 30px;
+    font-size:18px;
+    font-weight:bold;
+    margin:12px 5px;
+    transition:transform .2s,background .2s,box-shadow .2s;
+}
+
+.boton:hover{
+    transform:scale(1.04);
+    background:#a34259;
+    box-shadow:0 5px 16px #852c4233;
+}
+
+.volver{
+    background:transparent;
+    color:var(--bordo);
+    border:1px solid var(--bordo);
+    border-radius:20px;
+    padding:10px 20px;
+    margin:20px 5px 0;
+}
+
+/* VOLVER AL MENÚ ARRIBA A LA IZQUIERDA */
+
+.volver[onclick="ir('menu')"]{
+    position:fixed;
+    top:50px;
+    left:15px;
+    margin:0;
+    z-index:9;
+    background:var(--claro);
+    box-shadow:0 3px 10px #0003;
+}
+
+.subtitulo{
+    color:#986477;
+    font-size:18px;
+}
+
+.linea{
+    height:1px;
+    background:var(--dorado);
+    margin:20px 0;
+}
+
+.decoracion{
+    color:var(--dorado);
+    font-size:25px;
+    letter-spacing:8px;
+    margin-bottom:16px;
+}
+
+/* LUCES DORADAS COLGANTES */
+
+.luces{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:75px;
+    z-index:5;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.cable{
+    position:absolute;
+    top:-6px;
+    width:25%;
+    height:27px;
+    border-bottom:2px solid #a77d3e;
+    border-radius:0 0 50% 50%;
+}
+
+.luz{
+    position:absolute;
+    width:12px;
+    height:18px;
+    border-radius:45% 45% 60% 60%;
+    background:linear-gradient(90deg,#d69b3d,#fff0b5,#f4c665);
+    box-shadow:0 0 8px #ffe4a1,0 0 19px #f4c665aa;
+    animation:brillar 2s infinite alternate;
+}
+
+.luz:before{
+    content:"";
+    position:absolute;
+    top:-5px;
+    left:3px;
+    width:6px;
+    height:6px;
+    background:#9c7845;
+    border-radius:2px;
+}
+
+@keyframes brillar{
+    from{opacity:.65;filter:brightness(.9)}
+    to{opacity:1;filter:brightness(1.35)}
+}
+
+/* NIEVE */
+
+#nieve{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+}
+
+.copo{
+    position:absolute;
+    top:-20px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 5px #d5a9b5;
+    animation:caer linear infinite;
+}
+
+@keyframes caer{
+    to{transform:translate(35px,110vh)}
+}
+
+/* MUSICA */
+
+#musica{
+    position:fixed;
+    bottom:15px;
+    right:15px;
+    z-index:10;
+    border-radius:25px;
+    padding:12px 18px;
+    background:var(--bordo);
+    color:white;
+    font-size:14px;
+    box-shadow:0 3px 12px #0003;
+}
+
+/* BIENVENIDA Y AÑOS */
+
+.anios{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    margin:24px 0;
+}
+
+.boton-anio{
+    position:relative;
+    border-radius:20px;
+    padding:20px 8px;
+    background:linear-gradient(145deg,#a73e58,#702039);
+    border:2px solid var(--dorado);
+    color:white;
+    box-shadow:0 5px 15px #6b21352b;
+    transition:transform .25s;
+}
+
+.boton-anio:hover{transform:translateY(-4px)}
+
+.boton-anio strong{
+    display:block;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(30px,7vw,48px);
+}
+
+.boton-anio small{
+    display:block;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.boton-anio.bloqueado{
+    background:linear-gradient(145deg,#f1dce0,#e3b7c4);
+    color:var(--bordo);
+}
+
+#cuenta2027{
+    font-size:12px;
+    line-height:1.5;
+    margin-top:8px;
+    font-variant-numeric:tabular-nums;
+}
+
+/* MENU PRINCIPAL */
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    margin:25px 0;
+}
+
+.objeto{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:transparent;
+    color:var(--bordo);
+    font-weight:bold;
+    font-size:16px;
+    padding:12px 6px;
+    border:1px solid #d7b7a966;
+    border-radius:17px;
+    transition:transform .25s,background .25s;
+}
+
+.objeto:hover{
+    transform:translateY(-5px) scale(1.02);
+    background:#f9e4e8;
+}
+
+.dibujo{
+    width:100%;
+    max-width:135px;
+    height:105px;
+    position:relative;
+    filter:drop-shadow(0 4px 3px #65313b30);
+}
+
+.dibujo svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+}
+
+.objeto:hover .dibujo{
+    animation:flotar .8s ease-in-out;
+}
+
+@keyframes flotar{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px) rotate(-3deg)}
+}
+
+/* CARTA */
+
+.carta{
+    background:#fffaf5;
+    border:1px solid #d7b5aa;
+    border-radius:8px;
+    padding:22px;
+    text-align:left;
+    line-height:1.8;
+    box-shadow:0 3px 10px #0000000d;
+}
+
+.envoltorio{
+    position:relative;
+    width:min(100%,350px);
+    height:225px;
+    margin:35px auto 20px;
+    isolation:isolate;
+}
+
+.bolsillo{
+    position:absolute;
+    inset:0;
+    background:#d89ba9;
+    border:1px solid #ad6578;
+    border-radius:8px;
+    box-shadow:0 8px 20px #52233640;
+    z-index:0;
+}
+
+.papelCarta{
+    position:absolute;
+    left:7%;
+    top:8%;
+    width:86%;
+    height:84%;
+    overflow:hidden;
+    background:#fffaf5;
+    color:#613344;
+    border:1px solid #dfbcb0;
+    border-radius:5px;
+    z-index:1;
+    text-align:left;
+    padding:16px;
+    opacity:0;
+}
+
+.frenteCarta{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,#f5c5ce,#e6a7b7);
+    clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);
+    border-radius:8px;
+    z-index:2;
+    pointer-events:none;
+}
+
+.tapaCarta{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:55%;
+    background:#ffdae1;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:transform .6s ease;
+    z-index:3;
+    pointer-events:none;
+}
+
+.abrirSobre{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    background:transparent;
+    z-index:4;
+}
+
+.abrirSobre span{
+    position:absolute;
+    left:50%;
+    top:48%;
+    transform:translate(-50%,-50%);
+    background:#852c42;
+    color:#f5d598;
+    border:2px solid #bd7586;
+    border-radius:50%;
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+}
+
+.envoltorio.abriendo .tapaCarta{
+    transform:rotateX(180deg);
+    z-index:0;
+}
+
+.envoltorio.abriendo .papelCarta{
+    opacity:1;
+    animation:salirPapel .8s .4s both;
+}
+
+@keyframes salirPapel{
+    from{transform:translateY(0)}
+    to{transform:translateY(-35px)}
+}
+
+.envoltorio.leida{
+    height:auto;
+    min-height:0;
+    margin:20px auto;
+}
+
+.envoltorio.leida .papelCarta{
+    position:relative;
+    left:auto;
+    top:auto;
+    width:100%;
+    height:auto;
+    opacity:1;
+    overflow:visible;
+    z-index:1;
+    padding:25px;
+    line-height:1.8;
+    box-shadow:0 4px 14px #63374725;
+    animation:aparecer .5s ease;
+}
+
+.envoltorio.leida .bolsillo,
+.envoltorio.leida .frenteCarta,
+.envoltorio.leida .tapaCarta,
+.envoltorio.leida .abrirSobre{
+    display:none;
+}
+
+/* CONTADORES */
+
+.contador{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+    margin:20px 0;
+}
+
+.numero{
+    background:#f4dce2;
+    border:1px solid #d5a5b3;
+    border-radius:12px;
+    padding:12px 4px;
+}
+
+.numero strong{
+    display:block;
+    color:var(--bordo);
+    font-size:clamp(21px,5vw,34px);
+}
+
+.numero small{font-size:12px;}
+
+/* FOTOS */
+
+.fotos{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    margin:20px 0;
+}
+
+.polaroid{
+    background:white;
+    padding:9px 9px 16px;
+    box-shadow:0 3px 12px #0002;
+    border:1px solid #eadbd3;
+    transform:rotate(-2deg);
+    transition:transform .25s;
+}
+
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+
+.polaroid img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+}
+
+.polaroid p{
+    font-family:Georgia,serif;
+    font-size:14px;
+    margin:7px 0 0;
+}
+
+/* ARBOL DE RECUERDOS */
+
+.arbol-grande{
+    width:300px;
+    max-width:100%;
+    height:340px;
+    margin:15px auto;
+    position:relative;
+    transform-origin:50% 90%;
+}
+
+.arbol-grande .arbol-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.arbol-grande.movimiento{
+    animation:moverArbol .85s ease-in-out;
+}
+
+@keyframes moverArbol{
+    0%,100%{transform:rotate(0)}
+    20%{transform:rotate(-3deg)}
+    45%{transform:rotate(3deg)}
+    70%{transform:rotate(-1deg)}
+}
+
+.estrella{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    color:#e6b84e;
+    font-size:40px;
+    text-shadow:0 0 12px #e9bd67;
+    animation:estrellaBrilla 2s infinite alternate;
+    z-index:2;
+}
+
+@keyframes estrellaBrilla{
+    from{filter:brightness(.9)}
+    to{filter:brightness(1.4)}
+}
+
+.bola{
+    position:absolute;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#b94c65;
+    border:2px solid #f6d99a;
+    box-shadow:0 2px 5px #0003;
+    overflow:hidden;
+    padding:0;
+    transition:transform .2s;
+    z-index:3;
+}
+
+.bola img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    display:block;
+}
+
+.bola:hover{transform:scale(1.2)}
+
+#sorpresa{
+    padding:18px;
+    background:#f9e3e8;
+    border-radius:15px;
+    margin:15px 0;
+    animation:aparecer .4s ease;
+}
+
+/* CAJA DE REGALO */
+
+.regalo-escena{
+    position:relative;
+    width:210px;
+    height:235px;
+    margin:35px auto 20px;
+    perspective:900px;
+    isolation:isolate;
+}
+
+.regalo-cuerpo{
+    position:absolute;
+    bottom:0;
+    left:8px;
+    width:194px;
+    height:150px;
+    border-radius:5px 5px 12px 12px;
+    background:linear-gradient(90deg,#83132e,#d23859 48%,#a11939);
+    border:1px solid #8d1733;
+    box-shadow:inset -15px 0 22px #51091f55,0 12px 22px #4b1a3033;
+    z-index:2;
+}
+
+.regalo-cuerpo:after{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:41%;
+    width:18%;
+    background:linear-gradient(90deg,#b7822b,#f4d17f,#ffe7aa,#c5943d);
+}
+
+.regalo-tapa{
+    position:absolute;
+    left:0;
+    top:63px;
+    width:210px;
+    height:34px;
+    background:linear-gradient(#e85a76,#a51a3b);
+    border:1px solid #99213d;
+    border-radius:6px;
+    z-index:4;
+    transform-origin:20% 80%;
+    transition:transform 1.1s cubic-bezier(.2,.75,.25,1);
+    box-shadow:0 4px 6px #6a142c44;
+}
+
+.regalo-tapa:after{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:41%;
+    width:18%;
+    background:linear-gradient(90deg,#b7832d,#ffe1a0,#d2a24c);
+}
+
+.regalo-moño{
+    position:absolute;
+    left:50%;
+    top:-43px;
+    transform:translateX(-50%);
+    width:94px;
+    height:47px;
+}
+
+.lazo-izq,.lazo-der{
+    position:absolute;
+    top:3px;
+    width:47px;
+    height:34px;
+    border:9px solid #e5b65e;
+    background:linear-gradient(#a77529,#f2c974);
+    box-shadow:inset 0 2px 5px #80551d;
+}
+
+.lazo-izq{
+    left:0;
+    border-radius:75% 60% 25% 65%;
+    transform:rotate(22deg);
+}
+
+.lazo-der{
+    right:0;
+    border-radius:60% 75% 65% 25%;
+    transform:rotate(-22deg);
+}
+
+.nudo{
+    position:absolute;
+    width:25px;
+    height:22px;
+    left:35px;
+    bottom:2px;
+    border-radius:50%;
+    background:linear-gradient(#ffe5a7,#c18b32);
+    z-index:3;
+    box-shadow:0 2px 3px #7d4b22;
+}
+
+.lazo-cola{
+    position:absolute;
+    width:19px;
+    height:30px;
+    background:linear-gradient(90deg,#b7832e,#ffe1a0,#d4a14a);
+    top:30px;
+    z-index:-1;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+}
+
+.cola-izq{left:23px;transform:rotate(30deg)}
+.cola-der{right:23px;transform:rotate(-30deg)}
+
+.regalo-luz{
+    position:absolute;
+    inset:30px -25px 10px;
+    background:radial-gradient(ellipse,#ffe3a8bb,transparent 70%);
+    opacity:0;
+    transition:opacity .8s;
+    z-index:1;
+    pointer-events:none;
+}
+
+.regalo-escena.abierto .regalo-tapa{
+    transform:translate(-35px,-80px) rotate(-22deg);
+}
+
+.regalo-escena.abierto .regalo-luz{opacity:1}
+
+.particulas-regalo{
+    position:absolute;
+    inset:0;
+    z-index:5;
+    pointer-events:none;
+}
+
+.particula{
+    position:absolute;
+    left:50%;
+    top:38%;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#e5b85f;
+    box-shadow:0 0 8px #e5b85f;
+    opacity:0;
+}
+
+.regalo-escena.abierto .particula{
+    animation:salirBrillos 1.3s ease-out both;
+}
+
+@keyframes salirBrillos{
+    0%{opacity:0;transform:translate(0,30px) scale(.3)}
+    25%{opacity:1}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}
+}
+
+#contenidoRegalo{animation:aparecer .8s ease}
+
+/* SORPRESAS */
+
+.sorpresas-lista{
+    display:grid;
+    gap:12px;
+    margin:20px 0;
+}
+
+.sorpresa-btn{
+    background:#f4dce2;
+    color:var(--bordo);
+    border:1px solid var(--dorado);
+    border-radius:12px;
+    padding:18px;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:19px;
+    transition:background .2s;
+}
+
+.sorpresa-btn:hover{background:#edc3ce}
+
+#mensajeSorpresa{
+    background:#fffaf5;
+    border:1px solid var(--dorado);
+    border-radius:15px;
+    padding:22px;
+    margin:15px 0;
+    text-align:left;
+    line-height:1.8;
+    animation:aparecer .4s ease;
+}
+
+/* PREGUNTAS */
+
+textarea,input{
+    width:100%;
+    border:1px solid #d2a5b1;
+    border-radius:12px;
+    background:white;
+    padding:12px;
+    color:var(--texto);
+    font:inherit;
+    margin:8px 0;
+}
+
+textarea{min-height:100px;resize:vertical}
+
+.recuerdo{
+    padding:15px;
+    margin:12px 0;
+    border-left:3px solid var(--dorado);
+    background:#f9e6e9;
+    text-align:left;
+    border-radius:0 12px 12px 0;
+}
+
+/* CANDADO */
+
+.candado-grande{
+    width:125px;
+    height:155px;
+    margin:20px auto;
+    position:relative;
+}
+
+.candado-arco{
+    position:absolute;
+    width:72px;
+    height:80px;
+    left:26px;
+    top:5px;
+    border:13px solid #c49a52;
+    border-bottom:0;
+    border-radius:40px 40px 0 0;
+    box-shadow:inset 3px 0 4px #8a612d,2px 0 4px #8a612d;
+    transition:transform .8s ease;
+    transform-origin:10px 75px;
+}
+
+.candado-cuerpo{
+    position:absolute;
+    bottom:0;
+    width:125px;
+    height:87px;
+    border-radius:17px;
+    background:linear-gradient(135deg,#ffe5a4,#d8aa55 55%,#b17a32);
+    border:2px solid #a87935;
+    box-shadow:0 7px 15px #79502744,inset 0 2px 5px #fff0c1;
+    display:grid;
+    place-items:center;
+}
+
+.cerradura{
+    width:17px;
+    height:29px;
+    background:#805329;
+    border-radius:50% 50% 6px 6px;
+    clip-path:polygon(20% 0,80% 0,100% 25%,70% 50%,90% 100%,10% 100%,30% 50%,0 25%);
+}
+
+.candado-grande.abierto .candado-arco{
+    transform:translateY(-18px) rotate(-28deg);
+}
+
+#mensajeSecreto{
+    margin-top:20px;
+    animation:aparecer .8s ease;
+}
+
+#errorClave{color:var(--bordo);}
+
+/* FUEGOS */
+
+#fuegos{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:8;
+}
+
+@media(max-width:450px){
+    .tarjeta{padding:20px 14px}
+    .marco{padding:18px 8px}
+    .menu{gap:10px}
+    .carta{padding:15px}
+    .anios{gap:8px}
+    .dibujo{height:90px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="luces" id="luces"></div>
+<div id="nieve"></div>
+<canvas id="fuegos"></canvas>
+
+<audio id="audio" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musica" onclick="musica()">
+    Reproducir música
+</button>
+
+<!-- BIENVENIDA -->
+
+<section class="pantalla activa" id="inicio">
+    <div class="tarjeta">
+        <div class="marco">
+
+            <div class="decoracion">— ✦ —</div>
+
+            <p class="subtitulo">Un regalo especial para vos</p>
+
+            <h1>Bienvenido,<br>Papita</h1>
+
+            <div class="linea"></div>
+
+            <p>
+                Preparé algo para vos, para despedir este año
+                y comenzar uno nuevo juntos.
+            </p>
+
+            <p>
+                Cada rincón de esta página guarda
+                un pedacito de nuestra historia.
+            </p>
+
+            <div class="anios">
+                <button class="boton-anio" onclick="ir('menu')">
+                    <strong>2026</strong>
+                    <small>Entrar al regalo</small>
+                </button>
+
+                <button class="boton-anio bloqueado"
+                        id="boton2027"
+                        onclick="entrar2027()">
+                    <strong>2027</strong>
+                    <small id="estado2027">Bloqueado hasta las 00:00</small>
+                    <div id="cuenta2027"></div>
+                </button>
+            </div>
+
+            <p>Con amor, tu Gordita</p>
+
+        </div>
+    </div>
+</section>
+
+<!-- MENU PRINCIPAL -->
+
+<section class="pantalla" id="menu">
+    <div class="tarjeta">
+
+        <h2>Un regalo para vos</h2>
+        <p>Elegí qué querés descubrir.</p>
+
+        <div class="menu">
+
+            <button class="objeto" onclick="ir('carta')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="sobreGrad" x2="1" y2="1">
+                                <stop stop-color="#ffe0e5"/>
+                                <stop offset="1" stop-color="#d68fa1"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="9" y="22" width="122" height="77" rx="7"
+                              fill="url(#sobreGrad)" stroke="#a95c73" stroke-width="2"/>
+                        <path d="M10 96 L56 58 M130 96 L84 58"
+                              stroke="#b87385" stroke-width="2" fill="none"/>
+                        <path d="M10 24 L70 69 L130 24"
+                              fill="#ffdae1" stroke="#b87385" stroke-width="2"/>
+                        <circle cx="70" cy="67" r="13" fill="#852c42"
+                                stroke="#d9ad68" stroke-width="2"/>
+                        <path d="M70 74 C54 64 65 57 70 63 C75 57 86 64 70 74Z"
+                              fill="#f6d39a"/>
+                    </svg>
+                </div>
+                Mi carta
+            </button>
+
+            <button class="objeto" onclick="ir('arbol')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <rect x="62" y="88" width="16" height="18" rx="2" fill="#94613f"/>
+                        <path d="M70 14 L94 43 H84 L110 67 H98 L130 96 H10 L42 67 H30 L56 43 H46Z"
+                              fill="#527a5d" stroke="#355b43" stroke-width="2"/>
+                        <path d="M70 15 L70 95 L12 95 L42 67 H30 L56 43 H46Z"
+                              fill="#89a787" opacity=".65"/>
+                        <path d="M46 48 Q70 65 94 48 M32 72 Q70 91 108 72"
+                              fill="none" stroke="#e8bd6a" stroke-width="2"/>
+                        <g fill="#f2c66d">
+                            <circle cx="62" cy="43" r="4"/>
+                            <circle cx="83" cy="63" r="4"/>
+                            <circle cx="48" cy="80" r="4"/>
+                            <circle cx="95" cy="88" r="4"/>
+                        </g>
+                        <g fill="#cf6a83">
+                            <circle cx="72" cy="55" r="4"/>
+                            <circle cx="59" cy="72" r="4"/>
+                            <circle cx="75" cy="90" r="4"/>
+                        </g>
+                        <path d="M70 0 L74 8 L83 9 L76 15 L78 24 L70 19 L62 24 L64 15 L57 9 L66 8Z"
+                              fill="#eac36e" stroke="#b88736"/>
+                    </svg>
+                </div>
+                Árbol de recuerdos
+            </button>
+
+            <button class="objeto" onclick="ir('album')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <g transform="rotate(-9 65 55)">
+                            <rect x="22" y="7" width="91" height="97" rx="7"
+                                  fill="#a46b79" stroke="#75404e" stroke-width="2"/>
+                            <rect x="29" y="7" width="84" height="91" rx="5"
+                                  fill="#dca5b3" stroke="#9e6473" stroke-width="2"/>
+                            <rect x="40" y="19" width="62" height="59" rx="3"
+                                  fill="#fff5e9" stroke="#b98a80"/>
+                            <rect x="46" y="25" width="50" height="39" rx="2" fill="#e4c2a8"/>
+                            <circle cx="83" cy="34" r="6" fill="#f9df9a"/>
+                            <path d="M46 63 L60 42 L72 55 L82 46 L96 63Z" fill="#8a9f88"/>
+                            <path d="M58 87 H84" stroke="#f9e0a3" stroke-width="3"/>
+                        </g>
+                    </svg>
+                </div>
+                Nuestro álbum
+            </button>
+
+            <button class="objeto" onclick="ir('sorpresas')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="regaloGrad">
+                                <stop stop-color="#8e1835"/>
+                                <stop offset=".5" stop-color="#dc4565"/>
+                                <stop offset="1" stop-color="#a41d3c"/>
+                            </linearGradient>
+                            <linearGradient id="cintaGrad">
+                                <stop stop-color="#b7832d"/>
+                                <stop offset=".5" stop-color="#ffe4a0"/>
+                                <stop offset="1" stop-color="#c49138"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="46" width="100" height="59" rx="6"
+                              fill="url(#regaloGrad)" stroke="#8f1d39" stroke-width="2"/>
+                        <rect x="60" y="46" width="20" height="59" fill="url(#cintaGrad)"/>
+                        <rect x="14" y="34" width="112" height="19" rx="4"
+                              fill="#d84a67" stroke="#97223e" stroke-width="2"/>
+                        <rect x="59" y="34" width="22" height="19" fill="url(#cintaGrad)"/>
+                        <path d="M69 34 C31 38 28 4 44 8 C57 8 65 24 69 34Z"
+                              fill="url(#cintaGrad)" stroke="#b7832d" stroke-width="2"/>
+                        <path d="M71 34 C109 38 112 4 96 8 C83 8 75 24 71 34Z"
+                              fill="url(#cintaGrad)" stroke="#b7832d" stroke-width="2"/>
+                        <ellipse cx="70" cy="32" rx="10" ry="8" fill="#f5cf7c"/>
+                    </svg>
+                </div>
+                Sorpresas
+            </button>
+
+            <button class="objeto" onclick="ir('preguntas')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <path d="M18 15 Q18 7 28 7 H112 Q122 7 122 18 V72 Q122 82 111 82 H72 L45 101 L49 82 H28 Q18 82 18 72Z"
+                              fill="#edbac7" stroke="#ac6c80" stroke-width="2"/>
+                        <path d="M54 36 C54 15 89 15 89 37 C89 49 71 51 71 63"
+                              fill="none" stroke="#852c42" stroke-width="9" stroke-linecap="round"/>
+                        <circle cx="71" cy="72" r="5" fill="#852c42"/>
+                    </svg>
+                </div>
+                Preguntas
+            </button>
+
+            <button class="objeto" onclick="ir('secreto')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="oroGrad" x2="1" y2="1">
+                                <stop stop-color="#ffe9aa"/>
+                                <stop offset=".55" stop-color="#d4a44e"/>
+                                <stop offset="1" stop-color="#ad7732"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M43 51 V34 A27 27 0 0 1 97 34 V51"
+                              fill="none" stroke="#9c733b" stroke-width="15"/>
+                        <path d="M43 51 V34 A27 27 0 0 1 97 34 V51"
+                              fill="none" stroke="#f1d28c" stroke-width="9"/>
+                        <rect x="25" y="45" width="90" height="60" rx="13"
+                              fill="url(#oroGrad)" stroke="#a97b35" stroke-width="2"/>
+                        <circle cx="70" cy="68" r="8" fill="#80562e"/>
+                        <path d="M66 71 L63 87 H77 L74 71Z" fill="#80562e"/>
+                    </svg>
+                </div>
+                Mensaje secreto
+            </button>
+
+        </div>
+
+        <button class="boton" onclick="ir('contador')">
+            Nuestra historia
+        </button>
+
+        <button class="volver" onclick="ir('inicio')">
+            Volver al inicio
+        </button>
+
+    </div>
+</section>
+
+<!-- CARTA -->
+
+<section class="pantalla" id="carta">
+    <div class="tarjeta">
+
+        <h2>Una carta para vos</h2>
+
+        <p id="pistaCarta">Tocá el sobre para abrir tu carta.</p>
+
+        <div class="envoltorio" id="envoltorio">
+
+            <div class="bolsillo" aria-hidden="true"></div>
+
+            <article class="papelCarta" id="papelCarta" aria-hidden="true">
+
+                <p>Mi Papita:</p>
+
+                <p>
+                    Quería aprovechar este momento para agradecerte
+                    por todo lo que vivimos juntos durante este año.
+                </p>
+
+                <p>
+                    Gracias por los momentos lindos, por las risas,
+                    por las salidas y por todos esos recuerdos que
+                    fuimos creando sin planearlos.
+                </p>
+
+                <p>
+                    También pasamos por momentos difíciles,
+                    discusiones y situaciones que no fueron fáciles,
+                    pero espero que podamos aprender de todo eso.
+                </p>
+
+                <p>
+                    Para este nuevo año quiero que podamos
+                    comunicarnos mejor, escucharnos y no seguir
+                    repitiendo las mismas peleas.
+                </p>
+
+                <p>
+                    Quiero que aprendamos a pedirnos perdón,
+                    a reconocer nuestros errores y a construir
+                    una relación cada vez más linda y sana.
+                </p>
+
+                <p>
+                    Espero que este nuevo año nos encuentre
+                    creciendo juntos y creando muchos recuerdos más.
+                </p>
+
+                <p>Te amo muchísimo.</p>
+
+                <p>
+                    Con amor,<br>
+                    <strong>Tu Gordita</strong>
+                </p>
+
+            </article>
+
+            <div class="frenteCarta" aria-hidden="true"></div>
+            <div class="tapaCarta" aria-hidden="true"></div>
+
+            <button class="abrirSobre" id="abrirSobre"
+                    onclick="abrirCartaNueva()"
+                    aria-label="Abrir la carta">
+                <span>✦</span>
+            </button>
+
+        </div>
+
+        <button class="volver" id="guardarCarta" hidden
+                onclick="cerrarCartaNueva()">
+            Guardar la carta
+        </button>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- ARBOL DE RECUERDOS -->
+
+<section class="pantalla" id="arbol">
+    <div class="tarjeta">
+
+        <h2>Árbol de recuerdos</h2>
+        <p>Tocá cada adorno para descubrir un recuerdo.</p>
+
+        <div class="arbol-grande" id="arbolGrande">
+
+            <div class="estrella">★</div>
+
+            <svg class="arbol-svg" viewBox="0 0 300 340" aria-hidden="true">
+                <defs>
+                    <linearGradient id="verdeArbol" x2="1" y2="1">
+                        <stop stop-color="#a5bd96"/>
+                        <stop offset=".5" stop-color="#648c69"/>
+                        <stop offset="1" stop-color="#365b43"/>
+                    </linearGradient>
+                </defs>
+                <rect x="130" y="290" width="40" height="43" rx="4" fill="#936044"/>
+                <path d="M150 27 L205 100 L184 98 L240 163 L214 159 L280 231 L248 225 L295 294 Q150 310 5 294 L52 225 L20 231 L86 159 L60 163 L116 98 L95 100Z"
+                      fill="url(#verdeArbol)" stroke="#3d644b" stroke-width="2"/>
+                <path d="M150 28 L150 300 Q75 307 5 294 L52 225 L20 231 L86 159 L60 163 L116 98 L95 100Z"
+                      fill="#a9bf99" opacity=".3"/>
+                <g fill="none" stroke="#e5bd71" stroke-width="3">
+                    <path d="M111 94 Q150 121 190 94"/>
+                    <path d="M82 151 Q150 190 218 151"/>
+                    <path d="M49 218 Q150 266 251 218"/>
+                    <path d="M29 267 Q150 304 271 267"/>
+                </g>
+                <g fill="#ffe2a1">
+                    <circle cx="121" cy="105" r="3"/>
+                    <circle cx="173" cy="108" r="3"/>
+                    <circle cx="95" cy="160" r="3"/>
+                    <circle cx="202" cy="163" r="3"/>
+                    <circle cx="66" cy="231" r="3"/>
+                    <circle cx="231" cy="231" r="3"/>
+                    <circle cx="46" cy="273" r="3"/>
+                    <circle cx="254" cy="273" r="3"/>
+                </g>
+            </svg>
+
+            <button class="bola" style="top:22%;left:46%" onclick="recuerdo(0)">
+                <img data-foto="1" alt="Recuerdo 1">
+            </button>
+            <button class="bola" style="top:32%;left:37%" onclick="recuerdo(1)">
+                <img data-foto="2" alt="Recuerdo 2">
+            </button>
+            <button class="bola" style="top:35%;left:57%" onclick="recuerdo(2)">
+                <img data-foto="3" alt="Recuerdo 3">
+            </button>
+            <button class="bola" style="top:45%;left:30%" onclick="recuerdo(3)">
+                <img data-foto="4" alt="Recuerdo 4">
+            </button>
+            <button class="bola" style="top:48%;left:48%" onclick="recuerdo(4)">
+                <img data-foto="5" alt="Recuerdo 5">
+            </button>
+            <button class="bola" style="top:48%;left:67%" onclick="recuerdo(5)">
+                <img data-foto="6" alt="Recuerdo 6">
+            </button>
+            <button class="bola" style="top:59%;left:24%" onclick="recuerdo(6)">
+                <img data-foto="7" alt="Recuerdo 7">
+            </button>
+            <button class="bola" style="top:62%;left:40%" onclick="recuerdo(7)">
+                <img data-foto="8" alt="Recuerdo 8">
+            </button>
+            <button class="bola" style="top:64%;left:58%" onclick="recuerdo(8)">
+                <img data-foto="9" alt="Recuerdo 9">
+            </button>
+            <button class="bola" style="top:65%;left:73%" onclick="recuerdo(9)">
+                <img data-foto="10" alt="Recuerdo 10">
+            </button>
+            <button class="bola" style="top:77%;left:32%" onclick="recuerdo(10)">
+                <img data-foto="11" alt="Recuerdo 11">
+            </button>
+            <button class="bola" style="top:79%;left:57%" onclick="recuerdo(11)">
+                <img data-foto="12" alt="Recuerdo 12">
+            </button>
+
+        </div>
+
+        <div id="sorpresa" hidden></div>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- ALBUM -->
+
+<section class="pantalla" id="album">
+    <div class="tarjeta">
+
+        <h2>Nuestro álbum</h2>
+        <p>Pequeños momentos de nuestra historia.</p>
+
+        <div class="fotos" id="fotosAlbum"></div>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- SORPRESAS -->
+
+<section class="pantalla" id="sorpresas">
+    <div class="tarjeta">
+
+        <h2>Sorpresas para vos</h2>
+
+        <p id="pistaRegalo">
+            Tengo una cajita de regalo para vos.
+            Abrila para descubrir qué hay adentro.
+        </p>
+
+        <div class="regalo-escena" id="regaloAnimado">
+
+            <div class="regalo-luz"></div>
+            <div class="regalo-cuerpo"></div>
+
+            <div class="regalo-tapa">
+                <div class="regalo-moño">
+                    <div class="lazo-cola cola-izq"></div>
+                    <div class="lazo-cola cola-der"></div>
+                    <div class="lazo-izq"></div>
+                    <div class="lazo-der"></div>
+                    <div class="nudo"></div>
+                </div>
+            </div>
+
+            <div class="particulas-regalo" id="particulasRegalo"></div>
+
+        </div>
+
+        <button class="boton" id="abrirRegaloBtn" onclick="abrirRegalo()">
+            Abrir regalo
+        </button>
+
+        <div id="contenidoRegalo" hidden>
+
+            <p>Hay cuatro mensajes que quiero que descubras.</p>
+
+            <div class="sorpresas-lista">
+
+                <button class="sorpresa-btn" onclick="sorpresa(0)">
+                    Lo que amo de vos
+                </button>
+
+                <button class="sorpresa-btn" onclick="sorpresa(1)">
+                    Nuestros momentos
+                </button>
+
+                <button class="sorpresa-btn" onclick="sorpresa(2)">
+                    Para nuestro futuro
+                </button>
+
+                <button class="sorpresa-btn" onclick="sorpresa(3)">
+                    Una última sorpresa
+                </button>
+
+            </div>
+
+            <div id="mensajeSorpresa" hidden></div>
+
+        </div>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- PREGUNTAS -->
+
+<section class="pantalla" id="preguntas">
+    <div class="tarjeta">
+
+        <h2>Hablemos juntos</h2>
+        <p>Preguntas para responder entre los dos.</p>
+
+        <div id="preguntaActual" class="recuerdo"></div>
+
+        <textarea id="respuesta"
+                  placeholder="Escriban su respuesta acá..."></textarea>
+
+        <button class="boton" onclick="guardarRespuesta()">
+            Guardar respuesta
+        </button>
+
+        <button class="boton" onclick="siguientePregunta()">
+            Siguiente pregunta
+        </button>
+
+        <p id="estadoRespuesta"></p>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- MENSAJE SECRETO -->
+
+<section class="pantalla" id="secreto">
+    <div class="tarjeta">
+
+        <h2>Mensaje secreto</h2>
+
+        <p>Hay un mensaje escondido para vos.</p>
+
+        <div class="candado-grande" id="candadoGrande">
+            <div class="candado-arco"></div>
+            <div class="candado-cuerpo">
+                <div class="cerradura"></div>
+            </div>
+        </div>
+
+        <p>Pista: el día, mes y año en que empezamos a salir.</p>
+
+        <input id="clave" type="password" inputmode="numeric"
+               placeholder="Ingresá la contraseña"
+               autocomplete="off">
+
+        <button class="boton" id="botonDesbloquear" onclick="desbloquear()">
+            Desbloquear
+        </button>
+
+        <p id="errorClave" role="status"></p>
+
+        <div id="mensajeSecreto" hidden>
+            <div class="carta">
+                Si llegaste hasta acá, quiero recordarte
+                que nuestra historia tiene un lugar
+                muy especial en mi corazón.
+                Gracias por compartir tantos momentos conmigo.
+                Te amo, Papita.
+            </div>
+        </div>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- NUESTRA HISTORIA -->
+
+<section class="pantalla" id="contador">
+    <div class="tarjeta">
+
+        <h2>Nuestra historia</h2>
+        <p>Desde el 23 de septiembre de 2025</p>
+
+        <div class="contador" id="tiempoPareja"></div>
+
+        <p>Y seguimos sumando recuerdos.</p>
+
+        <div class="recuerdo">
+            <strong>23 de septiembre de 2025</strong>
+            <p>El día en que comenzó nuestra historia.</p>
+        </div>
+
+        <div class="recuerdo">
+            <strong>2026</strong>
+            <p>Un año lleno de momentos juntos.</p>
+        </div>
+
+        <div class="recuerdo">
+            <strong>2027</strong>
+            <p>Un nuevo capítulo por escribir.</p>
+        </div>
+
+        <button class="volver" onclick="ir('menu')">
+            Volver al menú
+        </button>
+
+    </div>
+</section>
+
+<!-- NUEVO AÑO -->
+
+<section class="pantalla" id="nuevo2027">
+    <div class="tarjeta">
+        <div class="marco">
+
+            <div class="decoracion">— ✦ —</div>
+
+            <h1>Feliz 2027</h1>
+
+            <div class="linea"></div>
+
+            <p>Un nuevo capítulo por escribir.</p>
+
+            <button class="boton" onclick="ir('menu')">
+                Abrir mi regalo
+            </button>
+
+            <button class="volver" onclick="ir('inicio')">
+                Volver al inicio
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<script>
+/* CAMBIAR DE PANTALLA */
+
+function ir(id){
+    document.querySelectorAll('.pantalla').forEach(
+        p=>p.classList.remove('activa')
+    );
+
+    document.getElementById(id).classList.add('activa');
+    window.scrollTo(0,0);
+}
+
+/* LUCES DORADAS COLGANTES */
+
+const luces=document.getElementById('luces');
+
+for(let i=0;i<4;i++){
+    const cable=document.createElement('span');
+    cable.className='cable';
+    cable.style.left=(i*25)+'%';
+    luces.appendChild(cable);
+}
+
+for(let i=0;i<28;i++){
+    const luz=document.createElement('span');
+    luz.className='luz';
+
+    const posicion=(i+.5)/28;
+    const onda=Math.abs(Math.sin(posicion*4*Math.PI));
+
+    luz.style.left='calc('+posicion*100+'% - 6px)';
+    luz.style.top=(10+onda*19)+'px';
+    luz.style.animationDelay=(i*.15)+'s';
+
+    luces.appendChild(luz);
+}
+
+/* NIEVE */
+
+for(let i=0;i<35;i++){
+    const copo=document.createElement('span');
+    copo.className='copo';
+    copo.style.left=Math.random()*100+'%';
+    copo.style.animationDuration=7+Math.random()*10+'s';
+    copo.style.animationDelay=-Math.random()*15+'s';
+    document.getElementById('nieve').appendChild(copo);
+}
+
+/* MUSICA */
+
+function musica(){
+    const audio=document.getElementById('audio');
+    const boton=document.getElementById('musica');
+
+    if(audio.paused){
+        audio.volume=.35;
+
+        audio.play().then(()=>{
+            boton.textContent='Pausar música';
+        }).catch(()=>{
+            alert('Revisá que musica.mp3 esté en la carpeta.');
+        });
+
+    }else{
+        audio.pause();
+        boton.textContent='Reproducir música';
+    }
+}
+
+/* CUENTA REGRESIVA 2027 */
+
+const fecha2027=new Date('2027-01-01T00:00:00-03:00');
+
+function actualizar2027(){
+    const ahora=new Date();
+    const restante=Math.max(0,fecha2027-ahora);
+    const boton=document.getElementById('boton2027');
+    const estado=document.getElementById('estado2027');
+    const cuenta=document.getElementById('cuenta2027');
+
+    if(restante===0){
+        boton.classList.remove('bloqueado');
+        estado.textContent='Entrar al nuevo año';
+        cuenta.textContent='';
+        return;
+    }
+
+    boton.classList.add('bloqueado');
+    estado.textContent='Bloqueado hasta las 00:00';
+
+    const total=Math.floor(restante/1000);
+    const dias=Math.floor(total/86400);
+    const horas=Math.floor(total/3600)%24;
+    const minutos=Math.floor(total/60)%60;
+    const segundos=total%60;
+
+    cuenta.textContent=
+        dias+'d '+String(horas).padStart(2,'0')+'h '+
+        String(minutos).padStart(2,'0')+'m '+
+        String(segundos).padStart(2,'0')+'s';
+}
+
+function entrar2027(){
+    if(new Date()<fecha2027) return;
+    ir('nuevo2027');
+    celebrar();
+}
+
+actualizar2027();
+setInterval(actualizar2027,1000);
+
+/* CARTA */
+
+let cartaEnProceso=false;
+
+function abrirCartaNueva(){
+    if(cartaEnProceso) return;
+
+    cartaEnProceso=true;
+
+    const e=document.getElementById('envoltorio');
+
+    document.getElementById('abrirSobre').disabled=true;
+    document.getElementById('pistaCarta').hidden=true;
+
+    e.classList.add('abriendo');
+
+    setTimeout(()=>{
+        e.classList.add('leida');
+
+        document.getElementById('papelCarta')
+            .setAttribute('aria-hidden','false');
+
+        document.getElementById('guardarCarta').hidden=false;
+        cartaEnProceso=false;
+    },1250);
+}
+
+function cerrarCartaNueva(){
+    const e=document.getElementById('envoltorio');
+
+    e.classList.remove('abriendo','leida');
+
+    document.getElementById('papelCarta')
+        .setAttribute('aria-hidden','true');
+
+    document.getElementById('abrirSobre').disabled=false;
+    document.getElementById('pistaCarta').hidden=false;
+    document.getElementById('guardarCarta').hidden=true;
+}
+
+/* FOTOS DEL ARBOL */
+
+const recuerdos=[
+    'Un recuerdo de nuestros primeros momentos juntos.',
+    'Gracias por todas las risas que compartimos.',
+    'Uno de esos momentos que quisiera recordar siempre.',
+    'Por todas las aventuras que vivimos juntos.',
+    'Por todos los recuerdos que todavía nos faltan crear.',
+    'Un día que me hizo sonreír.',
+    'Una salida que guardo con cariño.',
+    'Esos ratitos que se pasan volando.',
+    'Una aventura de las nuestras.',
+    'Una foto para volver a ese día.',
+    'Un instante que vale la pena guardar.',
+    'Por todo lo que nos queda por vivir.'
+];
+
+function moverArbol(){
+    const arbol=document.getElementById('arbolGrande');
+    arbol.classList.remove('movimiento');
+    void arbol.offsetWidth;
+    arbol.classList.add('movimiento');
+}
+
+document.getElementById('arbolGrande').addEventListener('click',moverArbol);
+
+function recuerdo(i){
+    const caja=document.getElementById('sorpresa');
+
+    caja.hidden=false;
+
+    caja.innerHTML=`
+        <img data-foto="${i+1}"
+             alt="Recuerdo ${i+1}"
+             style="width:100%;max-width:260px;border-radius:12px">
+        <p>${recuerdos[i]}</p>
+    `;
+
+    prepararFoto(caja.querySelector('img'));
+}
+
+/* ALBUM: FOTOS 13 A 22 */
+
+const nombresAlbum=[
+    'Un recuerdo especial',
+    'Mi foto favorita',
+    'Momentos nuestros',
+    'Una linda aventura',
+    'Nosotros',
+    'Una salida juntos',
+    'Un día para recordar',
+    'Una foto más',
+    'Risas compartidas',
+    'Un instante especial'
+];
+
+for(let i=0;i<10;i++){
+    const caja=document.createElement('div');
+    caja.className='polaroid';
+
+    caja.innerHTML=`
+        <img data-foto="${i+13}" alt="${nombresAlbum[i]}">
+        <p>${nombresAlbum[i]}</p>
+    `;
+
+    document.getElementById('fotosAlbum').appendChild(caja);
+}
+
+/* ANIMACION DE LA CAJA DE REGALO */
+
+let regaloAbierto=false;
+
+function abrirRegalo(){
+    if(regaloAbierto) return;
+
+    regaloAbierto=true;
+
+    const regalo=document.getElementById('regaloAnimado');
+    const boton=document.getElementById('abrirRegaloBtn');
+    const contenido=document.getElementById('contenidoRegalo');
+    const particulas=document.getElementById('particulasRegalo');
+
+    boton.disabled=true;
+    document.getElementById('pistaRegalo').hidden=true;
+
+    particulas.innerHTML='';
+
+    for(let i=0;i<24;i++){
+        const brillo=document.createElement('span');
+        brillo.className='particula';
+
+        const angulo=(Math.PI*2*i)/24;
+        const distancia=65+Math.random()*65;
+
+        brillo.style.setProperty('--dx',
+            Math.cos(angulo)*distancia+'px');
+
+        brillo.style.setProperty('--dy',
+            -50-Math.random()*110+'px');
+
+        brillo.style.animationDelay=(Math.random()*.25)+'s';
+        particulas.appendChild(brillo);
+    }
+
+    regalo.classList.add('abierto');
+
+    setTimeout(()=>{
+        boton.hidden=true;
+    },400);
+
+    setTimeout(()=>{
+        contenido.hidden=false;
+        contenido.scrollIntoView({behavior:'smooth',block:'nearest'});
+    },1100);
+}
+
+document.getElementById('regaloAnimado').addEventListener('click',abrirRegalo);
+document.getElementById('regaloAnimado').style.cursor='pointer';
+
+/* SORPRESAS: FOTOS 23 A 26 */
+
+const sorpresas=[
+    {
+        titulo:'Lo que amo de vos',
+        texto:'Amo tu forma de ser, tu manera de hacerme reír y todos esos pequeños detalles que te hacen ser vos. Me gusta compartir mis días con vos y seguir descubriendo cosas nuevas de nuestra historia.'
+    },
+    {
+        titulo:'Nuestros momentos',
+        texto:'Me quedo con nuestras risas, nuestras salidas, las conversaciones y esos momentos simples que terminaron convirtiéndose en recuerdos especiales. No siempre hace falta un gran plan para pasarla lindo juntos.'
+    },
+    {
+        titulo:'Para nuestro futuro',
+        texto:'Para este 2027 deseo que podamos escucharnos más, tenernos paciencia, resolver nuestras diferencias sin lastimarnos y seguir construyendo una relación más linda y sana.'
+    },
+    {
+        titulo:'Una última sorpresa',
+        texto:'Si llegaste hasta acá, quiero que sepas que preparé todo esto para vos. Quería terminar el año recordándote lo importante que sos para mí. Gracias por ser parte de mi historia. Te amo muchísimo, Papita.'
+    }
+];
+
+function sorpresa(i){
+    const caja=document.getElementById('mensajeSorpresa');
+    caja.hidden=false;
+
+    caja.innerHTML=`
+        <h3>${sorpresas[i].titulo}</h3>
+        <img data-foto="${23+i}" alt="Foto de la sorpresa"
+             style="width:100%;max-width:280px;border-radius:12px;display:block;margin:12px auto">
+        <p>${sorpresas[i].texto}</p>
+    `;
+
+    prepararFoto(caja.querySelector('img'));
+    caja.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* PREGUNTAS */
+
+const preguntas=[
+    '¿Cuál fue tu momento favorito de este año conmigo?',
+    '¿Qué podemos mejorar en nuestra relación?',
+    '¿Qué cosas sentís que no te dije lo suficiente?',
+    '¿Por qué cosas te gustaría que nos pidiéramos perdón?',
+    '¿Qué podemos hacer para no repetir las mismas peleas?',
+    '¿Qué te gustaría que hiciéramos juntos en 2027?',
+    '¿Qué compromiso queremos asumir para este nuevo año?',
+    '¿Qué recuerdo nuestro te gustaría volver a vivir?'
+];
+
+let indice=0;
+let respuestas={};
+
+try{
+    respuestas=JSON.parse(
+        localStorage.getItem('respuestasPapita')||'{}'
+    )||{};
+}catch(e){
+    respuestas={};
+}
+
+function mostrarPregunta(){
+    document.getElementById('preguntaActual').textContent=
+        (indice+1)+' / '+preguntas.length+' — '+preguntas[indice];
+
+    document.getElementById('respuesta').value=respuestas[indice]||'';
+    document.getElementById('estadoRespuesta').textContent='';
+}
+
+function guardarRespuesta(){
+    respuestas[indice]=document.getElementById('respuesta').value;
+
+    try{
+        localStorage.setItem('respuestasPapita',JSON.stringify(respuestas));
+        document.getElementById('estadoRespuesta').textContent=
+            'Respuesta guardada en este dispositivo.';
+    }catch(e){
+        document.getElementById('estadoRespuesta').textContent=
+            'No se pudo guardar en este navegador.';
+    }
+}
+
+function siguientePregunta(){
+    guardarRespuesta();
+    indice=(indice+1)%preguntas.length;
+    mostrarPregunta();
+}
+
+mostrarPregunta();
+
+/* MENSAJE SECRETO */
+
+let candadoAbierto=false;
+
+function desbloquear(){
+    if(candadoAbierto) return;
+
+    const clave=document.getElementById('clave').value.trim();
+    const error=document.getElementById('errorClave');
+
+    if(clave==='23092025'){
+        candadoAbierto=true;
+        error.textContent='';
+
+        document.getElementById('candadoGrande').classList.add('abierto');
+        document.getElementById('botonDesbloquear').disabled=true;
+        document.getElementById('clave').disabled=true;
+
+        setTimeout(()=>{
+            document.getElementById('mensajeSecreto').hidden=false;
+            document.getElementById('mensajeSecreto')
+                .scrollIntoView({behavior:'smooth',block:'nearest'});
+        },850);
+
+    }else{
+        document.getElementById('mensajeSecreto').hidden=true;
+        error.textContent='Contraseña incorrecta. Probá otra vez.';
+    }
+}
+
+document.getElementById('clave').addEventListener('keydown',e=>{
+    if(e.key==='Enter') desbloquear();
+});
+
+/* CONTADOR DE NUESTRA HISTORIA */
+
+function formato(dias,horas,minutos,segundos){
+    return [
+        [dias,'Días'],
+        [horas,'Horas'],
+        [minutos,'Minutos'],
+        [segundos,'Segundos']
+    ].map(([n,t])=>`
+        <div class="numero">
+            <strong>${String(n).padStart(2,'0')}</strong>
+            <small>${t}</small>
+        </div>
+    `).join('');
+}
+
+function calcular(ms){
+    const total=Math.max(0,Math.floor(ms/1000));
+
+    return [
+        Math.floor(total/86400),
+        Math.floor(total/3600)%24,
+        Math.floor(total/60)%60,
+        total%60
+    ];
+}
+
+const inicioPareja=new Date('2025-09-23T00:00:00-03:00');
+
+function actualizar(){
+    const ahora=new Date();
+    document.getElementById('tiempoPareja').innerHTML=
+        formato(...calcular(ahora-inicioPareja));
+}
+
+actualizar();
+setInterval(actualizar,1000);
+
+/* FUEGOS SUAVES AL ENTRAR EN 2027 */
+
+function celebrar(){
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+    const canvas=document.getElementById('fuegos');
+    const ctx=canvas.getContext('2d');
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+    const chispas=[];
+    const colores=['#ffe0a0','#e7b55f','#f3a8ba'];
+
+    for(let i=0;i<80;i++){
+        const angulo=Math.random()*Math.PI*2;
+        const velocidad=1+Math.random()*4;
+
+        chispas.push({
+            x:canvas.width/2,
+            y:canvas.height*.3,
+            vx:Math.cos(angulo)*velocidad,
+            vy:Math.sin(angulo)*velocidad,
+            vida:1,
+            color:colores[i%3]
+        });
+    }
+
+    function animar(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        let quedan=false;
+
+        chispas.forEach(p=>{
+            if(p.vida<=0) return;
+            quedan=true;
+            p.x+=p.vx;
+            p.y+=p.vy;
+            p.vy+=.025;
+            p.vida-=.012;
+
+            ctx.globalAlpha=Math.max(0,p.vida);
+            ctx.fillStyle=p.color;
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,3,0,Math.PI*2);
+            ctx.fill();
+        });
+
+        ctx.globalAlpha=1;
+        if(quedan) requestAnimationFrame(animar);
+        else ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+
+    animar();
+}
+
+/* CARGA AUTOMATICA DE LAS 26 FOTOS
+   Acepta JPG, JPEG y PNG.
+*/
+
+function prepararFoto(img){
+    if(!img) return;
+
+    const n=img.dataset.foto;
+    if(!n || img.dataset.preparada) return;
+
+    img.dataset.preparada='1';
+
+    const ext=['jpg','jpeg','png','JPG','JPEG','PNG'];
+    let k=0;
+
+    img.onerror=()=>{
+        k++;
+
+        if(k<ext.length){
+            img.src='foto'+n+'.'+ext[k];
+        }else{
+            img.onerror=null;
+            img.style.visibility='hidden';
+        }
+    };
+
+    img.src='foto'+n+'.'+ext[0];
+}
+
+document.querySelectorAll('img[data-foto]').forEach(prepararFoto);
+</script>
+
+</body>
+</html>

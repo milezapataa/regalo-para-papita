@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un regalo para Papita</title>
+<title>Un regalo para Mi Papita Gordita</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap');
@@ -61,7 +61,22 @@ button:focus-visible{
 
 .pantalla.activa{
     display:flex;
-    animation:aparecer .5s ease;
+}
+
+.pantalla.activa .tarjeta{
+    animation:transicionPantalla .45s ease-out both;
+}
+
+@keyframes transicionPantalla{
+    from{
+        opacity:0;
+        transform:translateY(12px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
 }
 
 @keyframes aparecer{
@@ -159,13 +174,20 @@ p{
     overflow:hidden;
 }
 
+/* Un único hilo continuo: las bombitas se colocan sobre esta misma curva. */
 .cable{
     position:absolute;
-    top:-6px;
-    width:25%;
-    height:27px;
-    border-bottom:2px solid #a77d3e;
-    border-radius:0 0 50% 50%;
+    inset:0 0 auto 0;
+    width:100%;
+    height:40px;
+    overflow:visible;
+}
+
+.cable path{
+    fill:none;
+    stroke:#a77d3e;
+    stroke-width:2;
+    vector-effect:non-scaling-stroke;
 }
 
 .luz{
@@ -176,6 +198,7 @@ p{
     background:linear-gradient(90deg,#d69b3d,#fff0b5,#f4c665);
     box-shadow:0 0 8px #ffe4a1,0 0 19px #f4c665aa;
     animation:brillar 2s infinite alternate;
+    transform:translateX(-50%);
 }
 
 .luz:before{
@@ -194,7 +217,7 @@ p{
     to{opacity:1;filter:brightness(1.35)}
 }
 
-/* NIEVE */
+/* NIEVE: tamaños y profundidad irregulares para dar sensación de distancia */
 
 #nieve{
     position:fixed;
@@ -206,16 +229,17 @@ p{
 
 .copo{
     position:absolute;
-    top:-25px;
+    top:-30px;
     color:#fffafc;
-    font-size:13px;
     line-height:1;
     text-shadow:0 0 5px #f7dce5,0 0 9px #ffffff88;
     animation:caer linear infinite;
+    will-change:transform;
 }
 
 @keyframes caer{
-    to{transform:translate(35px,110vh)}
+    from{transform:translate3d(0,-3vh,0) rotate(0deg)}
+    to{transform:translate3d(var(--deriva,35px),110vh,0) rotate(var(--giro,240deg))}
 }
 
 /* MUSICA */
@@ -323,6 +347,8 @@ p{
     overflow:visible;
 }
 
+
+
 .objeto:hover .dibujo{
     animation:flotar .8s ease-in-out;
 }
@@ -344,130 +370,270 @@ p{
     box-shadow:0 3px 10px #0000000d;
 }
 
+/* CARTAS 2026 Y 2027 — sobre y hoja en capas independientes. */
 .envoltorio{
+    --altura-hoja:min(65vh,560px);
     position:relative;
-    width:min(100%,350px);
-    height:225px;
-    margin:35px auto 20px;
+    width:min(100%,380px);
+    margin:30px auto 20px;
     isolation:isolate;
 }
-
+.sobreEscena{
+    position:relative;
+    width:min(100%,350px);
+    aspect-ratio:140/110;
+    margin:35px auto 0;
+    isolation:isolate;
+    perspective:1100px;
+    transform-style:preserve-3d;
+}
+/* Cuerpo del sobre: conserva el tamaño y los tonos rosados existentes. */
 .bolsillo{
     position:absolute;
-    inset:0;
-    background:#d89ba9;
-    border:1px solid #ad6578;
-    border-radius:8px;
-    box-shadow:0 8px 20px #52233640;
+    inset:20% 6.5% 10%;
     z-index:0;
+    border:2px solid #a95c73;
+    border-radius:8px;
+    background:linear-gradient(145deg,#f0b9c7 0%,#e8a6b5 58%,#d68fa1 100%);
 }
-
-.papelCarta{
+/* Cara interior que queda visible cuando la solapa gira hacia atrás. */
+.tapaAbierta{
     position:absolute;
-    left:7%;
-    top:8%;
-    width:86%;
-    height:84%;
-    overflow:hidden;
-    background:#fffaf5;
-    color:#613344;
-    border:1px solid #dfbcb0;
-    border-radius:5px;
     z-index:1;
-    text-align:left;
-    padding:16px;
+    left:0;
+    top:-16.4%;
+    width:100%;
+    height:36.4%;
+    background:linear-gradient(180deg,#e8a6b5 0%,#d98fa3 100%);
+    clip-path:polygon(0 100%,50% 0,100% 100%);
     opacity:0;
+    transition:opacity .28s ease .16s;
+    pointer-events:none;
 }
-
+/* La hoja empieza detrás del frente del sobre. El scroll sigue siendo táctil,
+   pero se oculta la barra para que no aparezca ningún control lateral. */
+.papelCarta{
+    display:none;
+    box-sizing:border-box;
+    position:absolute;
+    left:50%;
+    bottom:180px;
+    z-index:2;
+    width:min(80%,280px);
+    height:var(--altura-hoja);
+    max-height:none;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    touch-action:pan-y;
+    scrollbar-width:none;
+    background:#fff;
+    color:#613344;
+    border:1px solid #ededed;
+    border-radius:6px;
+    text-align:justify;
+    text-align-last:left;
+    text-justify:inter-word;
+    padding:clamp(17px,4vw,23px);
+    line-height:1.75;
+    hyphens:auto;
+    box-shadow:none;
+    overflow-wrap:anywhere;
+    user-select:text;
+    transform:translate3d(-50%,calc(var(--altura-hoja) - 10px),0);
+    clip-path:inset(0 0 82% 0 round 6px);
+    transition:
+        transform 1.58s cubic-bezier(.22,.61,.36,1),
+        clip-path 1.58s cubic-bezier(.22,.61,.36,1);
+    will-change:transform,clip-path;
+}
+.papelCarta::-webkit-scrollbar{width:0;height:0;display:none;}
+.papelCarta p{
+    text-align:justify;
+    text-align-last:left;
+    text-justify:inter-word;
+    margin:0 0 13px;
+}
+.papelCarta p:last-child{margin-bottom:0;}
+/* El frente forma el bolsillo: tapa la hoja mientras esta todavía está dentro. */
 .frenteCarta{
     position:absolute;
-    inset:0;
-    background:linear-gradient(145deg,#f5c5ce,#e6a7b7);
-    clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);
+    inset:20% 6.5% 10%;
+    z-index:3;
     border-radius:8px;
-    z-index:2;
+    background:linear-gradient(145deg,#f4c2cd 0%,#e8a6b5 60%,#df9bad 100%);
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
     pointer-events:none;
 }
-
+.lineasSobre{
+    position:absolute;
+    inset:0;
+    z-index:6;
+    width:100%;
+    height:100%;
+    overflow:visible;
+    pointer-events:none;
+}
+.lineasSobre path{
+    fill:none;
+    stroke:#ad657b;
+    stroke-width:.85;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+/* La solapa gira desde su borde superior, como una pieza física. */
 .tapaCarta{
     position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:55%;
-    background:#ffdae1;
+    z-index:5;
+    top:20%;
+    left:6.5%;
+    width:87%;
+    height:41%;
+    background:linear-gradient(180deg,#f7cbd5 0%,#efb2c1 100%);
     clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top;
-    transition:transform .6s ease;
-    z-index:3;
+    transform-origin:50% 0%;
+    transform:rotateX(0deg);
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    transition:transform .86s cubic-bezier(.22,.61,.36,1);
+    will-change:transform;
     pointer-events:none;
 }
-
 .abrirSobre{
     position:absolute;
     inset:0;
+    z-index:7;
     width:100%;
     height:100%;
+    padding:0;
+    border:0;
     background:transparent;
-    z-index:4;
+    cursor:pointer;
+    touch-action:manipulation;
 }
-
-.abrirSobre span{
+.abrirSobre:focus-visible{outline:2px solid #c49a52;outline-offset:5px;border-radius:12px;}
+.selloCarta{
     position:absolute;
     left:50%;
-    top:48%;
+    top:61%;
+    width:48px;
+    height:48px;
     transform:translate(-50%,-50%);
-    background:#852c42;
-    color:#f5d598;
-    border:2px solid #bd7586;
-    border-radius:50%;
-    width:36px;
-    height:36px;
     display:grid;
     place-items:center;
+    border:3px solid #c49a52;
+    border-radius:50%;
+    background:#852c42;
+    color:#f6d39a;
+    font-size:27px;
+    line-height:1;
+    box-shadow:0 1px 0 #6e2438;
+    transition:opacity .22s ease;
 }
-
-.envoltorio.abriendo .tapaCarta{
-    transform:rotateX(180deg);
-    z-index:0;
+.envoltorio.abriendo .tapaCarta{transform:rotateX(180deg);z-index:1;}
+.envoltorio.abriendo .lineasSobre{z-index:4;}
+.envoltorio.abriendo .tapaAbierta{opacity:1;}
+.envoltorio.abriendo .selloCarta{opacity:0;}
+/* El escenario crece hacia arriba y el sobre queda anclado en la base. */
+.envoltorio.enTransito,.envoltorio.leida{
+    min-height:calc(var(--altura-hoja) + 180px);
 }
-
-.envoltorio.abriendo .papelCarta{
-    opacity:1;
-    animation:salirPapel .8s .4s both;
+.envoltorio.enTransito .sobreEscena,.envoltorio.leida .sobreEscena{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:min(100%,350px);
+    transform:translateX(-50%);
+    margin:0;
 }
-
-@keyframes salirPapel{
-    from{transform:translateY(0)}
-    to{transform:translateY(-35px)}
+.envoltorio.enTransito .papelCarta,.envoltorio.leida .papelCarta{
+    display:block;
+    visibility:visible;
 }
-
-.envoltorio.leida{
-    height:auto;
-    min-height:0;
-    margin:20px auto;
+/* Antes de salir, la hoja está detrás del frente y sólo asoma por la abertura. */
+.envoltorio.enTransito .papelCarta{
+    z-index:2;
+    pointer-events:none;
+    transform:translate3d(-50%,calc(var(--altura-hoja) - 10px),0);
+    clip-path:inset(0 0 82% 0 round 6px);
 }
-
+/* Sale desde el interior sin saltar de posición. */
+.envoltorio.enTransito.hojaSaliendo .papelCarta{
+    transform:translate3d(-50%,0,0);
+    clip-path:inset(0 0 0 0 round 6px);
+}
+/* Ya afuera, se muestra únicamente la hoja completa.
+   Las piezas del sobre se retiran visualmente para que no queden detrás,
+   no sobresalgan por los bordes ni crucen la carta durante la lectura. */
+.envoltorio.leida .sobreEscena{z-index:8;}
+.envoltorio.leida .sobreEscena > :not(.papelCarta){
+    display:none !important;
+}
 .envoltorio.leida .papelCarta{
-    position:relative;
-    left:auto;
-    top:auto;
-    width:100%;
-    height:auto;
-    opacity:1;
-    overflow:visible;
-    z-index:1;
-    padding:25px;
-    line-height:1.8;
-    box-shadow:0 4px 14px #63374725;
-    animation:aparecer .5s ease;
+    z-index:10;
+    left:50%;
+    pointer-events:auto;
+    touch-action:pan-y;
+    transform:translate3d(-50%,0,0);
+    clip-path:inset(0 0 0 0 round 6px);
+    width:min(86%,320px);
+    border:1px solid #ededed;
+    box-shadow:none;
 }
-
-.envoltorio.leida .bolsillo,
-.envoltorio.leida .frenteCarta,
-.envoltorio.leida .tapaCarta,
-.envoltorio.leida .abrirSobre{
-    display:none;
+/* Al guardar, se recorta progresivamente mientras baja; el sobre sigue detrás. */
+.envoltorio.leida.hojaGuardando .papelCarta{
+    z-index:8;
+    pointer-events:none;
+    transform:translate3d(-50%,calc(var(--altura-hoja) - 10px),0);
+    clip-path:inset(0 0 82% 0 round 6px);
+}
+/* Una vez dentro, la hoja vuelve a quedar detrás del frente antes de cerrar. */
+.envoltorio.enTransito.hojaDentro .papelCarta{
+    z-index:2;
+    transform:translate3d(-50%,calc(var(--altura-hoja) - 10px),0);
+    clip-path:inset(0 0 82% 0 round 6px);
+}
+.envoltorio.enTransito .abrirSobre,.envoltorio.leida .abrirSobre{display:none;}
+.corazonesCarta{
+    position:absolute;
+    z-index:9;
+    top:5px;
+    left:0;
+    width:100%;
+    height:190px;
+    pointer-events:none;
+    overflow:visible;
+    opacity:0;
+}
+.corazonesCarta span{
+    position:absolute;
+    left:50%;
+    top:65%;
+    font-size:clamp(15px,4vw,23px);
+    color:#d96b91;
+    opacity:0;
+    transform:translate(-50%,0) scale(.7);
+}
+.envoltorio.corazonesActivos .corazonesCarta{opacity:1;}
+.envoltorio.corazonesActivos .corazonesCarta span{animation:corazonSale 1.35s ease-out forwards;}
+.corazonesCarta span:nth-child(1){--dx:-88px;--dy:-105px;--rot:-18deg;animation-delay:0s;}
+.corazonesCarta span:nth-child(2){--dx:-48px;--dy:-145px;--rot:12deg;animation-delay:.08s;}
+.corazonesCarta span:nth-child(3){--dx:8px;--dy:-125px;--rot:-8deg;animation-delay:.16s;}
+.corazonesCarta span:nth-child(4){--dx:65px;--dy:-150px;--rot:17deg;animation-delay:.04s;}
+.corazonesCarta span:nth-child(5){--dx:92px;--dy:-92px;--rot:-12deg;animation-delay:.12s;}
+@keyframes corazonSale{
+    0%{opacity:0;transform:translate(-50%,0) scale(.55) rotate(0)}
+    18%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1) rotate(var(--rot))}
+}
+@media(max-width:600px){
+    .envoltorio{--altura-hoja:min(62vh,500px);}
+    .papelCarta{width:min(80%,280px);}
+}
+@media(prefers-reduced-motion:reduce){
+    .tapaCarta,.tapaAbierta,.selloCarta,.papelCarta{transition-duration:.01ms!important;}
+    .corazonesCarta span{animation:none!important;opacity:0!important;}
 }
 
 /* CONTADORES */
@@ -576,27 +742,61 @@ p{
 
 .bola{
     position:absolute;
-    width:32px;
-    height:32px;
+    width:25px;
+    height:25px;
     border-radius:50%;
-    background:#b94c65;
-    border:2px solid #f6d99a;
-    box-shadow:0 2px 5px #0003;
+    border:2px solid #f8dfb0;
+    cursor:pointer;
     overflow:hidden;
     padding:0;
-    transition:transform .2s;
     z-index:3;
+    transform:translate(-50%,-50%);
+    animation:brilloAdorno 2.5s ease-in-out infinite alternate;
 }
 
 .bola img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    border-radius:50%;
-    display:block;
+    display:none;
 }
 
-.bola:hover{transform:scale(1.2)}
+.bola::after{
+    content:"";
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#ffffffaa;
+    border-radius:50%;
+    top:4px;
+    left:5px;
+}
+
+.bola:nth-of-type(1),
+.bola:nth-of-type(5),
+.bola:nth-of-type(9){
+    background:radial-gradient(circle at 30% 25%,#ffdce4,#d66b88 65%,#8e304b);
+}
+
+.bola:nth-of-type(2),
+.bola:nth-of-type(6),
+.bola:nth-of-type(10){
+    background:radial-gradient(circle at 30% 25%,#fff0c7,#d9aa54 65%,#986b2d);
+}
+
+.bola:nth-of-type(3),
+.bola:nth-of-type(7),
+.bola:nth-of-type(11){
+    background:radial-gradient(circle at 30% 25%,#f8c4d0,#ad4563 65%,#70243d);
+}
+
+.bola:nth-of-type(4),
+.bola:nth-of-type(8),
+.bola:nth-of-type(12){
+    background:radial-gradient(circle at 30% 25%,#fff2dc,#e8b9a0 65%,#a96c58);
+}
+
+@keyframes brilloAdorno{
+    from{filter:brightness(.95)}
+    to{filter:brightness(1.2)}
+}
 
 #sorpresa{
     padding:18px;
@@ -826,6 +1026,26 @@ textarea{min-height:100px;resize:vertical}
 
 /* CANDADO */
 
+@keyframes sacudirCandado{
+    0%,100%{transform:translateX(0);}
+    20%,60%{transform:translateX(-8px);}
+    40%,80%{transform:translateX(8px);}
+}
+
+.candado-error{
+    animation:sacudirCandado .45s ease;
+}
+
+#clave.clave-incorrecta{
+    border:2px solid #c0392b;
+    box-shadow:0 0 8px rgba(192,57,43,.3);
+}
+
+@media (prefers-reduced-motion:reduce){
+    .candado-error{
+        animation:none;
+    }
+}
 .candado-grande{
     width:125px;
     height:155px;
@@ -842,9 +1062,10 @@ textarea{min-height:100px;resize:vertical}
     border:13px solid #c49a52;
     border-bottom:0;
     border-radius:40px 40px 0 0;
-    box-shadow:inset 3px 0 4px #8a612d,2px 0 4px #8a612d;
-    transition:transform .8s ease;
-    transform-origin:10px 75px;
+    box-shadow:none;
+    transition:transform .85s cubic-bezier(.22,.75,.25,1);
+    transform-origin:13px 88px;
+    will-change:transform;
 }
 
 .candado-cuerpo{
@@ -869,9 +1090,8 @@ textarea{min-height:100px;resize:vertical}
 }
 
 .candado-grande.abierto .candado-arco{
-    transform:translateY(-18px) rotate(-28deg);
+    transform:rotate(-38deg);
 }
-
 #mensajeSecreto{
     margin-top:20px;
     animation:aparecer .8s ease;
@@ -1099,6 +1319,36 @@ textarea{min-height:100px;resize:vertical}
         scroll-behavior:auto!important;
     }
 }
+
+/* TAMAÑO DE LOS BOTONES PRINCIPALES */
+
+.objeto{
+    min-height:155px;
+    padding:20px 10px;
+    font-size:18px;
+}
+
+.boton-anio{
+    min-height:125px;
+    padding:25px 12px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media(max-width:600px){
+
+    .objeto{
+        min-height:140px;
+        padding:16px 8px;
+        font-size:16px;
+    }
+
+    .boton-anio{
+        min-height:110px;
+        padding:18px 8px;
+    }
+
+}
 </style>
 </head>
 
@@ -1125,14 +1375,14 @@ textarea{min-height:100px;resize:vertical}
 
             <div class="decoracion">— ✦ —</div>
 
-            <p class="subtitulo">Un regalo especial para vos</p>
+            <p class="subtitulo">Un regalito especial para Tu</p>
 
             <h1>Bienvenido,<br>Papita</h1>
 
             <div class="linea"></div>
 
             <p>
-                Preparé algo para vos, para despedir este año
+                Preparé algo para despedir este año
                 y comenzar uno nuevo juntos.
             </p>
 
@@ -1167,7 +1417,7 @@ textarea{min-height:100px;resize:vertical}
 <section class="pantalla" id="menu">
     <div class="tarjeta">
 
-        <h2>Un regalo para vos</h2>
+        <h2>Un regalo para tu</h2>
         <p>Elegí qué querés descubrir.</p>
 
         <div class="menu">
@@ -1181,7 +1431,7 @@ textarea{min-height:100px;resize:vertical}
                                 <stop offset="1" stop-color="#d68fa1"/>
                             </linearGradient>
                         </defs>
-                        <rect x="9" y="22" width="122" height="77" rx="7"
+                        <rect class="fondoSobre" x="9" y="22" width="122" height="77" rx="7"
                               fill="url(#sobreGrad)" stroke="#a95c73" stroke-width="2"/>
                         <path d="M10 96 L56 58 M130 96 L84 58"
                               stroke="#b87385" stroke-width="2" fill="none"/>
@@ -1193,7 +1443,7 @@ textarea{min-height:100px;resize:vertical}
                               fill="#f6d39a"/>
                     </svg>
                 </div>
-                Mi carta
+                Mi cartita
             </button>
 
             <button class="objeto" onclick="ir('arbol')">
@@ -1334,10 +1584,13 @@ textarea{min-height:100px;resize:vertical}
         <p id="pistaCarta">Tocá el sobre para abrir tu carta.</p>
 
         <div class="envoltorio" id="envoltorio">
-
-            <div class="bolsillo" aria-hidden="true"></div>
-
-            <article class="papelCarta" id="papelCarta" aria-hidden="true">
+<div class="corazonesCarta" aria-hidden="true">
+                <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+            </div>
+            <div class="sobreEscena">
+                <div class="bolsillo" aria-hidden="true"></div>
+                <div class="tapaAbierta" aria-hidden="true"></div>
+                <article class="papelCarta" id="papelCarta" aria-hidden="true">
 
                 <p>Mi Papita:</p>
 
@@ -1383,15 +1636,16 @@ textarea{min-height:100px;resize:vertical}
                 </p>
 
             </article>
-
-            <div class="frenteCarta" aria-hidden="true"></div>
-            <div class="tapaCarta" aria-hidden="true"></div>
-
-            <button class="abrirSobre" id="abrirSobre"
-                    onclick="abrirCartaNueva()"
-                    aria-label="Abrir la carta">
-                <span>✦</span>
-            </button>
+                <div class="frenteCarta" aria-hidden="true"></div>
+                <svg class="lineasSobre" viewBox="0 0 140 110" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M10 22 L70 67 L130 22 M10 96 L70 67 L130 96" />
+                </svg>
+                <div class="tapaCarta" aria-hidden="true"></div>
+                <button class="abrirSobre" id="abrirSobre" onclick="abrirCartaNueva()" aria-label="Abrir la carta" aria-expanded="false">
+                    <span class="selloCarta" aria-hidden="true">♥</span>
+                </button>
+            </div>
+            
 
         </div>
 
@@ -1602,9 +1856,14 @@ textarea{min-height:100px;resize:vertical}
             Guardar respuesta
         </button>
 
-        <button class="boton" onclick="siguientePregunta()">
-            Siguiente pregunta
-        </button>
+     <button class="boton" id="anteriorPregunta"
+        onclick="preguntaAnterior()" disabled>
+    Pregunta anterior
+</button>
+
+<button class="boton" onclick="siguientePregunta()">
+    Siguiente pregunta
+</button>
 
         <p id="estadoRespuesta"></p>
 
@@ -1631,7 +1890,7 @@ textarea{min-height:100px;resize:vertical}
             </div>
         </div>
 
-        <p>Pista: el día, mes y año en que empezamos a salir.</p>
+        <p>Pista: hay fechas que marcan el comienzo de una historia y merecen quedar guardadas.</p>
 
         <input id="clave" type="password" inputmode="numeric"
                placeholder="Ingresá la contraseña"
@@ -1707,7 +1966,7 @@ textarea{min-height:100px;resize:vertical}
             <button class="objeto" onclick="ir('carta2027')">
                 <div class="dibujo">
                     <svg viewBox="0 0 140 110" aria-hidden="true">
-                        <rect x="9" y="22" width="122" height="77" rx="7" fill="#e8b0bd" stroke="#a95c73" stroke-width="2"/>
+                        <rect class="fondoSobre" x="9" y="22" width="122" height="77" rx="7" fill="#e8b0bd" stroke="#a95c73" stroke-width="2"/>
                         <path d="M10 24 L70 69 L130 24" fill="#ffdae1" stroke="#b87385" stroke-width="2"/>
                         <circle cx="70" cy="67" r="13" fill="#852c42" stroke="#d9ad68" stroke-width="2"/>
                         <path d="M70 74 C54 64 65 57 70 63 C75 57 86 64 70 74Z" fill="#f6d39a"/>
@@ -1780,8 +2039,13 @@ textarea{min-height:100px;resize:vertical}
         <p id="pistaCarta2027">Tocá el sobre para abrir tu carta.</p>
 
         <div class="envoltorio" id="envoltorio2027">
-            <div class="bolsillo" aria-hidden="true"></div>
-            <article class="papelCarta" id="papelCarta2027" aria-hidden="true">
+<div class="corazonesCarta" aria-hidden="true">
+                <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+            </div>
+            <div class="sobreEscena">
+                <div class="bolsillo" aria-hidden="true"></div>
+                <div class="tapaAbierta" aria-hidden="true"></div>
+                <article class="papelCarta" id="papelCarta2027" aria-hidden="true">
                 <p><strong>Mi Papita:</strong></p>
                 <p>Quiero empezar este 2027 con vos, pero también quiero que sea un año en el que aprendamos de verdad de todo lo que vivimos.</p>
                 <p>No quiero hacer como si las discusiones o los momentos difíciles nunca hubieran pasado. Quiero que podamos aprender de ellos, entender qué nos hizo mal y esforzarnos para no volver siempre a lo mismo.</p>
@@ -1790,9 +2054,16 @@ textarea{min-height:100px;resize:vertical}
                 <p>Te amo muchísimo.</p>
                 <p><strong>Con amor,<br>Tu Gordita.</strong></p>
             </article>
-            <div class="frenteCarta" aria-hidden="true"></div>
-            <div class="tapaCarta" aria-hidden="true"></div>
-            <button class="abrirSobre" id="abrirSobre2027" onclick="abrirCarta2027()" aria-label="Abrir la carta de 2027"><span>✦</span></button>
+                <div class="frenteCarta" aria-hidden="true"></div>
+                <svg class="lineasSobre" viewBox="0 0 140 110" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M10 22 L70 67 L130 22 M10 96 L70 67 L130 96" />
+                </svg>
+                <div class="tapaCarta" aria-hidden="true"></div>
+                <button class="abrirSobre" id="abrirSobre2027" onclick="abrirCarta2027()" aria-label="Abrir la carta de 2027" aria-expanded="false">
+                    <span class="selloCarta" aria-hidden="true">♥</span>
+                </button>
+            </div>
+            
         </div>
 
         <button class="volver" id="guardarCarta2027" hidden onclick="cerrarCarta2027()">Guardar la carta</button>
@@ -1879,6 +2150,22 @@ textarea{min-height:100px;resize:vertical}
 /* CAMBIAR DE PANTALLA */
 
 function ir(id){
+        if(id!=='secreto'){
+        clearTimeout(temporizadorMensajeSecreto);
+
+        candadoAbierto=false;
+
+        document.getElementById('candadoGrande').classList.remove('abierto');
+        document.getElementById('candadoGrande').classList.remove('candado-error');
+
+        document.getElementById('clave').value='';
+        document.getElementById('clave').disabled=false;
+        document.getElementById('clave').classList.remove('clave-incorrecta');
+
+        document.getElementById('botonDesbloquear').disabled=false;
+        document.getElementById('mensajeSecreto').hidden=true;
+        document.getElementById('errorClave').textContent='';
+    }
     document.querySelectorAll('.pantalla').forEach(
         p=>p.classList.remove('activa')
     );
@@ -1958,24 +2245,31 @@ function volverDesde2027(){
 
 const luces=document.getElementById('luces');
 
-for(let i=0;i<4;i++){
-    const cable=document.createElement('span');
-    cable.className='cable';
-    cable.style.left=(i*25)+'%';
-    luces.appendChild(cable);
-}
+// El hilo y las bombitas comparten exactamente la misma curva.
+const nsSVG='http://www.w3.org/2000/svg';
+const cable=document.createElementNS(nsSVG,'svg');
+cable.setAttribute('class','cable');
+cable.setAttribute('viewBox','0 0 1000 40');
+cable.setAttribute('preserveAspectRatio','none');
+const recorrido=document.createElementNS(nsSVG,'path');
+recorrido.setAttribute('d','M0 8 Q125 40 250 8 Q375 40 500 8 Q625 40 750 8 Q875 40 1000 8');
+cable.appendChild(recorrido);
+luces.appendChild(cable);
 
 for(let i=0;i<28;i++){
     const luz=document.createElement('span');
     luz.className='luz';
 
     const posicion=(i+.5)/28;
-    const onda=Math.abs(Math.sin(posicion*4*Math.PI));
+    const x=posicion*1000;
+    const tramo=Math.min(3,Math.floor(x/250));
+    const local=(x-tramo*250)/250;
+    // Curva cuadrática del hilo: y = 8 + 64t(1-t).
+    const alturaHilo=8+64*local*(1-local);
 
-    luz.style.left='calc('+posicion*100+'% - 6px)';
-    luz.style.top=(10+onda*19)+'px';
+    luz.style.left=(posicion*100)+'%';
+    luz.style.top=(alturaHilo-1)+'px';
     luz.style.animationDelay=(i*.15)+'s';
-
     luces.appendChild(luz);
 }
 
@@ -1985,9 +2279,19 @@ for(let i=0;i<35;i++){
     const copo=document.createElement('span');
     copo.className='copo';
     copo.textContent='❄';
+
+    // Mezcla de copos pequeños, medianos y algunos más grandes.
+    const profundidad=Math.random();
+    const tamano=14+Math.pow(Math.random(),0.72)*12;
     copo.style.left=Math.random()*100+'%';
-    copo.style.animationDuration=7+Math.random()*10+'s';
-    copo.style.animationDelay=-Math.random()*15+'s';
+    copo.style.fontSize=tamano.toFixed(1)+'px';
+    copo.style.opacity=(0.48+profundidad*0.5).toFixed(2);
+    copo.style.filter=profundidad<0.32?'blur(1px)':'none';
+    copo.style.zIndex=profundidad>0.72?'2':'1';
+    copo.style.setProperty('--deriva',(Math.random()*100-30).toFixed(1)+'px');
+    copo.style.setProperty('--giro',(120+Math.random()*360).toFixed(0)+'deg');
+    copo.style.animationDuration=(9+Math.random()*13).toFixed(1)+'s';
+    copo.style.animationDelay=-Math.random()*20+'s';
     document.getElementById('nieve').appendChild(copo);
 }
 
@@ -2060,45 +2364,116 @@ function entrar2027(){
 actualizar2027();
 setInterval(actualizar2027,1000);
 
-/* CARTA */
+/* CARTAS 2026 Y 2027: una sola secuencia coordinada para ambas. */
+const estadosCartas={};
 
-let cartaEnProceso=false;
-
-function abrirCartaNueva(){
-    if(cartaEnProceso) return;
-
-    cartaEnProceso=true;
-
-    const e=document.getElementById('envoltorio');
-
-    document.getElementById('abrirSobre').disabled=true;
-    document.getElementById('pistaCarta').hidden=true;
-
-    e.classList.add('abriendo');
-
-    setTimeout(()=>{
-        e.classList.add('leida');
-
-        document.getElementById('papelCarta')
-            .setAttribute('aria-hidden','false');
-
-        document.getElementById('guardarCarta').hidden=false;
-        cartaEnProceso=false;
-    },1250);
+function esperarTransicion(elemento,propiedad,duracionRespaldo){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    return new Promise(resolve=>{
+        let terminado=false;
+        let respaldo;
+        const finalizar=()=>{
+            if(terminado)return;
+            terminado=true;
+            elemento.removeEventListener('transitionend',alTerminar);
+            clearTimeout(respaldo);
+            resolve();
+        };
+        const alTerminar=evento=>{
+            if(evento.target===elemento && evento.propertyName===propiedad) finalizar();
+        };
+        elemento.addEventListener('transitionend',alTerminar);
+        respaldo=setTimeout(finalizar,duracionRespaldo+250);
+    });
 }
 
-function cerrarCartaNueva(){
-    const e=document.getElementById('envoltorio');
+async function cambiarCarta(abierta,sufijo){
+    const envoltorio=document.getElementById('envoltorio'+sufijo);
+    const papel=document.getElementById('papelCarta'+sufijo);
+    const boton=document.getElementById('abrirSobre'+sufijo);
+    const guardar=document.getElementById('guardarCarta'+sufijo);
+    const pista=document.getElementById('pistaCarta'+sufijo);
+    if(!envoltorio||!papel||!boton||!guardar||!pista)return;
 
-    e.classList.remove('abriendo','leida');
+    const estado=estadosCartas[sufijo]||(estadosCartas[sufijo]={ocupado:false});
+    if(estado.ocupado || envoltorio.classList.contains('leida')===abierta)return;
+    estado.ocupado=true;
+    boton.disabled=true;
+    guardar.disabled=true;
 
-    document.getElementById('papelCarta')
-        .setAttribute('aria-hidden','true');
+    const solapa=envoltorio.querySelector('.tapaCarta');
+    try{
+        if(abierta){
+            pista.hidden=true;
+            guardar.hidden=true;
+            papel.setAttribute('aria-hidden','false');
+            papel.scrollTop=0;
+            envoltorio.classList.remove('hojaDentro','hojaGuardando','hojaSaliendo','leida');
+            envoltorio.classList.add('enTransito','abriendo','corazonesActivos');
+            /* Se registra primero la posición inicial para que el movimiento no salte. */
+            void envoltorio.offsetHeight;
+            void papel.offsetHeight;
+            await esperarTransicion(solapa,'transform',860);
 
-    document.getElementById('abrirSobre').disabled=false;
-    document.getElementById('pistaCarta').hidden=false;
-    document.getElementById('guardarCarta').hidden=true;
+            /* La hoja comienza a salir sólo cuando la solapa ya está levantada. */
+            const salida=esperarTransicion(papel,'transform',1580);
+            envoltorio.classList.add('hojaSaliendo');
+            await salida;
+
+            /* Al terminar de salir, queda delante del bolsillo y se puede desplazar al tacto. */
+            envoltorio.classList.add('leida');
+            envoltorio.classList.remove('enTransito','hojaSaliendo');
+            boton.setAttribute('aria-expanded','true');
+            guardar.hidden=false;
+            guardar.disabled=false;
+            setTimeout(()=>envoltorio.classList.remove('corazonesActivos'),1700);
+        }else{
+            guardar.hidden=true;
+            /* La hoja baja mientras la solapa sigue abierta. */
+            const entrada=esperarTransicion(papel,'transform',1580);
+            envoltorio.classList.add('hojaGuardando');
+            await entrada;
+
+            /* Ya dentro: pasa detrás del frente y recién entonces baja la solapa. */
+            envoltorio.classList.add('enTransito','hojaDentro');
+            envoltorio.classList.remove('leida','hojaGuardando');
+            void envoltorio.offsetHeight;
+            const cierre=esperarTransicion(solapa,'transform',860);
+            envoltorio.classList.remove('abriendo','corazonesActivos');
+            await cierre;
+
+            envoltorio.classList.remove('enTransito','hojaSaliendo','hojaDentro','abriendo','corazonesActivos');
+            papel.setAttribute('aria-hidden','true');
+            boton.setAttribute('aria-expanded','false');
+            boton.disabled=false;
+            guardar.hidden=true;
+            guardar.disabled=false;
+            pista.hidden=false;
+        }
+    }catch(error){
+        console.error('No se pudo completar la animación de la carta:',error);
+        envoltorio.classList.remove('enTransito','hojaSaliendo','hojaGuardando','hojaDentro','corazonesActivos');
+        if(abierta){
+            envoltorio.classList.add('abriendo','leida');
+            papel.setAttribute('aria-hidden','false');
+            boton.setAttribute('aria-expanded','true');
+            guardar.hidden=false;
+            guardar.disabled=false;
+        }else{
+            envoltorio.classList.remove('leida','abriendo');
+            papel.setAttribute('aria-hidden','true');
+            boton.setAttribute('aria-expanded','false');
+            boton.disabled=false;
+            guardar.hidden=true;
+            guardar.disabled=false;
+            pista.hidden=false;
+        }
+    }finally{
+        estado.ocupado=false;
+    }
 }
+function abrirCartaNueva(){cambiarCarta(true,'');}
+function cerrarCartaNueva(){cambiarCarta(false,'');}
 
 /* FOTOS DEL ARBOL */
 
@@ -2285,6 +2660,8 @@ function mostrarPregunta(){
 
     document.getElementById('respuesta').value=respuestas[indice]||'';
     document.getElementById('estadoRespuesta').textContent='';
+
+    document.getElementById('anteriorPregunta').disabled=indice===0;
 }
 
 function guardarRespuesta(){
@@ -2300,9 +2677,11 @@ function guardarRespuesta(){
     }
 }
 
-function siguientePregunta(){
+function preguntaAnterior(){
+    if(indice===0) return;
+
     guardarRespuesta();
-    indice=(indice+1)%preguntas.length;
+    indice--;
     mostrarPregunta();
 }
 
@@ -2311,32 +2690,58 @@ mostrarPregunta();
 /* MENSAJE SECRETO */
 
 let candadoAbierto=false;
+let temporizadorMensajeSecreto=null;
 
 function desbloquear(){
     if(candadoAbierto) return;
 
-    const clave=document.getElementById('clave').value.trim();
+    const campo=document.getElementById('clave');
+    const clave=campo.value.trim();
     const error=document.getElementById('errorClave');
+    const candado=document.getElementById('candadoGrande');
+
+    campo.classList.remove('clave-incorrecta');
+    candado.classList.remove('candado-error');
 
     if(clave==='23092025'){
         candadoAbierto=true;
         error.textContent='';
 
-        document.getElementById('candadoGrande').classList.add('abierto');
+        candado.classList.add('abierto');
+
         document.getElementById('botonDesbloquear').disabled=true;
-        document.getElementById('clave').disabled=true;
+        campo.disabled=true;
 
         setTimeout(()=>{
             document.getElementById('mensajeSecreto').hidden=false;
+
             document.getElementById('mensajeSecreto')
                 .scrollIntoView({behavior:'smooth',block:'nearest'});
         },850);
 
     }else{
         document.getElementById('mensajeSecreto').hidden=true;
+
         error.textContent='Contraseña incorrecta. Probá otra vez.';
+
+        void candado.offsetWidth;
+        candado.classList.add('candado-error');
+        campo.classList.add('clave-incorrecta');
+
+        campo.focus();
+        campo.select();
     }
 }
+
+document.getElementById('clave').addEventListener('input',()=>{
+    document.getElementById('clave')
+        .classList.remove('clave-incorrecta');
+
+    document.getElementById('candadoGrande')
+        .classList.remove('candado-error');
+
+    document.getElementById('errorClave').textContent='';
+});
 
 document.getElementById('clave').addEventListener('keydown',e=>{
     if(e.key==='Enter') desbloquear();
@@ -2382,33 +2787,8 @@ setInterval(actualizar,1000);
 
 /* INTERACCIONES DE LA EXPERIENCIA 2027 */
 
-let carta2027EnProceso=false;
-
-function abrirCarta2027(){
-    if(carta2027EnProceso) return;
-    carta2027EnProceso=true;
-
-    const sobre=document.getElementById('envoltorio2027');
-    document.getElementById('abrirSobre2027').disabled=true;
-    document.getElementById('pistaCarta2027').hidden=true;
-    sobre.classList.add('abriendo');
-
-    setTimeout(()=>{
-        sobre.classList.add('leida');
-        document.getElementById('papelCarta2027').setAttribute('aria-hidden','false');
-        document.getElementById('guardarCarta2027').hidden=false;
-        carta2027EnProceso=false;
-    },1250);
-}
-
-function cerrarCarta2027(){
-    const sobre=document.getElementById('envoltorio2027');
-    sobre.classList.remove('abriendo','leida');
-    document.getElementById('papelCarta2027').setAttribute('aria-hidden','true');
-    document.getElementById('abrirSobre2027').disabled=false;
-    document.getElementById('pistaCarta2027').hidden=false;
-    document.getElementById('guardarCarta2027').hidden=true;
-}
+function abrirCarta2027(){cambiarCarta(true,'2027');}
+function cerrarCarta2027(){cambiarCarta(false,'2027');}
 
 function volarHoja2027(){
     const hoja=document.getElementById('hojaDejar2027');
@@ -2419,7 +2799,7 @@ function volarHoja2027(){
         hoja.hidden=true;
         document.getElementById('mensajeDejar2027').hidden=false;
         document.getElementById('mensajeDejar2027').scrollIntoView({behavior:'smooth',block:'nearest'});
-    },1250);
+    },1400);
 }
 
 function mostrarProposito2027(boton){
@@ -2596,6 +2976,9 @@ function prepararFoto(img){
 
     img.dataset.preparada='1';
 
+    img.loading='lazy';
+    img.decoding='async';
+
     const ext=['jpg','jpeg','png','JPG','JPEG','PNG'];
     let k=0;
 
@@ -2610,10 +2993,26 @@ function prepararFoto(img){
         }
     };
 
-    img.src='foto'+n+'.'+ext[0];
+    img.src='foto'+n+'.'+ext[k];
 }
 
-document.querySelectorAll('img[data-foto]').forEach(prepararFoto);
+const observadorFotos=new IntersectionObserver(
+    (entradas,observador)=>{
+        entradas.forEach(entrada=>{
+            if(entrada.isIntersecting){
+                prepararFoto(entrada.target);
+                observador.unobserve(entrada.target);
+            }
+        });
+    },
+    {
+        rootMargin:'150px'
+    }
+);
+
+document.querySelectorAll('img[data-foto]').forEach(img=>{
+    observadorFotos.observe(img);
+});
 </script>
 
 </body>

@@ -128,18 +128,6 @@ p{
     margin:20px 5px 0;
 }
 
-/* VOLVER AL MENÚ ARRIBA A LA IZQUIERDA */
-
-.volver[onclick="ir('menu')"]{
-    position:fixed;
-    top:50px;
-    left:15px;
-    margin:0;
-    z-index:9;
-    background:var(--claro);
-    box-shadow:0 3px 10px #0003;
-}
-
 .subtitulo{
     color:#986477;
     font-size:18px;
@@ -218,12 +206,11 @@ p{
 
 .copo{
     position:absolute;
-    top:-20px;
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:white;
-    box-shadow:0 0 5px #d5a9b5;
+    top:-25px;
+    color:#fffafc;
+    font-size:13px;
+    line-height:1;
+    text-shadow:0 0 5px #f7dce5,0 0 9px #ffffff88;
     animation:caer linear infinite;
 }
 
@@ -903,6 +890,121 @@ textarea{min-height:100px;resize:vertical}
     z-index:8;
 }
 
+/* NAVEGACION SIMPLE PARA LAS PANTALLAS 2027 */
+#flechaVolver2027{
+    position:fixed;
+    top:88px;
+    right:18px;
+    z-index:20;
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border:1px solid #d9b46f;
+    border-radius:50%;
+    background:#fff4ee;
+    color:#852c42;
+    box-shadow:0 3px 12px #25061133;
+    font-size:25px;
+    line-height:1;
+    padding:0;
+    transition:transform .2s,background .2s;
+}
+#flechaVolver2027:hover{transform:translateX(-3px);background:#f8e1e7}
+#flechaVolver2027.inicio2027{right:auto;left:18px}
+
+/* HOJA QUE SE VA VOLANDO */
+.escenaDejar2027{
+    min-height:275px;
+    display:grid;
+    place-items:center;
+    perspective:900px;
+    overflow:visible;
+    margin:10px 0 18px;
+}
+.hojaDejar2027{
+    width:min(100%,300px);
+    min-height:235px;
+    padding:25px 22px 18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    color:#65434a;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:15px;
+    line-height:1.4;
+    background:linear-gradient(135deg,#fffdf5,#f4e8d2);
+    border:1px solid #d6bd8e;
+    border-radius:3px 8px 4px 3px;
+    box-shadow:4px 8px 18px #3d1b2830;
+    position:relative;
+    transform:rotate(-2deg);
+    transition:box-shadow .25s;
+}
+.hojaDejar2027:before{
+    content:"";
+    position:absolute;
+    inset:9px;
+    border:1px solid #d9c59d;
+    pointer-events:none;
+}
+.hojaDejar2027:hover{box-shadow:7px 12px 23px #3d1b2840}
+.hojaTitulo2027{font-size:22px;color:#852c42;font-weight:700;margin-bottom:3px}
+.hojaPie2027{font-family:'Nunito',sans-serif;font-size:12px;color:#a06b55;margin-top:8px}
+.hojaDejar2027.volando{
+    pointer-events:none;
+    animation:volarHoja2027 1.35s cubic-bezier(.35,.05,.75,.45) forwards;
+}
+@keyframes volarHoja2027{
+    0%{opacity:1;transform:translate(0,0) rotate(-2deg) scale(1)}
+    35%{opacity:1;transform:translate(35px,-45px) rotate(12deg) scale(.96)}
+    100%{opacity:0;transform:translate(240px,-310px) rotate(42deg) scale(.55)}
+}
+.mensajeDejar2027{animation:aparecer .55s ease}
+
+/* DETALLES DE INTERACCION PARA 2027 */
+
+.listaPropositos2027{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin:20px 0;
+}
+
+.detalleProposito2027{
+    margin:8px 0 16px;
+    padding:14px;
+    background:#fffaf5;
+    border:1px solid #d7b5aa;
+    border-radius:12px;
+    text-align:left;
+    line-height:1.7;
+}
+
+.listaPlanes2027{
+    list-style:none;
+    padding:0;
+    margin:15px 0;
+    text-align:left;
+}
+
+.listaPlanes2027 li{
+    padding:11px 13px;
+    margin:8px 0;
+    border-left:3px solid var(--dorado);
+    border-radius:0 10px 10px 0;
+    background:#f9e6e9;
+}
+
+@media(max-width:450px){
+    .listaPropositos2027{gap:8px}
+    #flechaVolver2027{top:82px;right:12px;width:39px;height:39px}
+    #flechaVolver2027.inicio2027{right:auto;left:12px}
+    .escenaDejar2027{min-height:250px}
+}
+
 @media(max-width:450px){
     .tarjeta{padding:20px 14px}
     .marco{padding:18px 8px}
@@ -910,6 +1012,83 @@ textarea{min-height:100px;resize:vertical}
     .carta{padding:15px}
     .anios{gap:8px}
     .dibujo{height:90px}
+}
+
+/* CORRECCION DE PANTALLAS PEQUEÑAS */
+
+@media(max-width:600px){
+
+    .pantalla{
+        padding:100px 12px 95px;
+        align-items:center;
+    }
+
+    .tarjeta{
+        width:100%;
+        min-width:0;
+        padding:22px 14px;
+    }
+
+    .marco{
+        padding:20px 10px;
+        min-width:0;
+    }
+
+    .tarjeta h1,
+    .tarjeta h2,
+    .tarjeta h3,
+    .tarjeta p{
+        overflow-wrap:break-word;
+    }
+
+    .menu{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .menu > *{
+        min-width:0;
+    }
+
+    .listaPropositos2027{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .detalleProposito2027{
+        overflow-wrap:break-word;
+    }
+
+    #musica{
+        bottom:12px;
+        right:12px;
+        max-width:calc(100vw - 24px);
+    }
+
+}
+
+@media(max-width:360px){
+
+    .tarjeta{
+        padding:18px 10px;
+    }
+
+    .marco{
+        padding:16px 8px;
+    }
+
+    .menu{
+        gap:8px;
+    }
+
+    .listaPropositos2027{
+        grid-template-columns:1fr;
+    }
+
+    .anios{
+        gap:6px;
+    }
+
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -928,6 +1107,7 @@ textarea{min-height:100px;resize:vertical}
 <div class="luces" id="luces"></div>
 <div id="nieve"></div>
 <canvas id="fuegos"></canvas>
+<button id="flechaVolver2027" type="button" aria-label="Volver" title="Volver" hidden onclick="volverDesde2027()">←</button>
 
 <audio id="audio" loop>
     <source src="musica.mp3" type="audio/mpeg">
@@ -1518,24 +1698,179 @@ textarea{min-height:100px;resize:vertical}
 
 <section class="pantalla" id="nuevo2027">
     <div class="tarjeta">
-        <div class="marco">
 
-            <div class="decoracion">— ✦ —</div>
+        <h2>Feliz 2027, Papita</h2>
+        <p>Un nuevo año para seguir creando recuerdos y aprender a cuidarnos mejor.</p>
 
-            <h1>Feliz 2027</h1>
+        <div class="menu">
 
-            <div class="linea"></div>
-
-            <p>Un nuevo capítulo por escribir.</p>
-
-            <button class="boton" onclick="ir('menu')">
-                Abrir mi regalo
+            <button class="objeto" onclick="ir('carta2027')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <rect x="9" y="22" width="122" height="77" rx="7" fill="#e8b0bd" stroke="#a95c73" stroke-width="2"/>
+                        <path d="M10 24 L70 69 L130 24" fill="#ffdae1" stroke="#b87385" stroke-width="2"/>
+                        <circle cx="70" cy="67" r="13" fill="#852c42" stroke="#d9ad68" stroke-width="2"/>
+                        <path d="M70 74 C54 64 65 57 70 63 C75 57 86 64 70 74Z" fill="#f6d39a"/>
+                    </svg>
+                </div>
+                Nuestra carta
             </button>
 
-            <button class="volver" onclick="ir('inicio')">
-                Volver al inicio
+            <button class="objeto" onclick="ir('dejar2027')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <path d="M70 96 C43 77 34 54 47 34 C56 20 68 14 70 14 C72 14 84 20 93 34 C106 54 97 77 70 96Z" fill="#8aa786" stroke="#52765a" stroke-width="2"/>
+                        <path d="M70 92 Q70 55 70 25" fill="none" stroke="#f4e2b4" stroke-width="3"/>
+                        <path d="M70 59 Q48 43 43 34 M70 72 Q91 54 98 43" fill="none" stroke="#f4e2b4" stroke-width="2"/>
+                    </svg>
+                </div>
+                Dejar atrás
             </button>
 
+            <button class="objeto" onclick="ir('propositos2027')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <path d="M70 96 C43 75 25 57 25 39 C25 20 47 12 62 25 L70 33 L78 25 C93 12 115 20 115 39 C115 57 97 75 70 96Z" fill="#d9899e" stroke="#a95c73" stroke-width="3"/>
+                    </svg>
+                </div>
+                Nuestros propósitos
+            </button>
+
+            <button class="objeto" onclick="ir('planes2027')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <rect x="25" y="16" width="90" height="86" rx="8" fill="#fff4ee" stroke="#b8798b" stroke-width="3"/>
+                        <rect x="25" y="16" width="90" height="22" rx="7" fill="#d68fa1"/>
+                        <path d="M43 9 V27 M97 9 V27" stroke="#852c42" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M43 54 H97 M43 69 H97 M43 84 H82" stroke="#c49a52" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                Nuestros planes
+            </button>
+
+            <button class="objeto" onclick="ir('compromiso2027')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <path d="M70 8 L84 43 L121 45 L92 69 L101 105 L70 85 L39 105 L48 69 L19 45 L56 43Z" fill="#e8bd6a" stroke="#b88736" stroke-width="3" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                Nuestro compromiso
+            </button>
+
+            <button class="objeto" onclick="ir('sorpresa2027')">
+                <div class="dibujo">
+                    <svg viewBox="0 0 140 110" aria-hidden="true">
+                        <rect x="20" y="43" width="100" height="61" rx="6" fill="#a51d3c" stroke="#852c42" stroke-width="2"/>
+                        <rect x="14" y="32" width="112" height="20" rx="4" fill="#d84a67" stroke="#97223e" stroke-width="2"/>
+                        <rect x="60" y="32" width="20" height="72" fill="#f0ce7b"/>
+                        <path d="M70 32 C31 36 30 5 45 8 C58 9 66 23 70 32Z M70 32 C109 36 110 5 95 8 C82 9 74 23 70 32Z" fill="#e5b65e" stroke="#b7832d" stroke-width="2"/>
+                    </svg>
+                </div>
+                Una sorpresa
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="pantalla" id="carta2027">
+    <div class="tarjeta">
+        <h2>Una carta para este nuevo año</h2>
+        <p id="pistaCarta2027">Tocá el sobre para abrir tu carta.</p>
+
+        <div class="envoltorio" id="envoltorio2027">
+            <div class="bolsillo" aria-hidden="true"></div>
+            <article class="papelCarta" id="papelCarta2027" aria-hidden="true">
+                <p><strong>Mi Papita:</strong></p>
+                <p>Quiero empezar este 2027 con vos, pero también quiero que sea un año en el que aprendamos de verdad de todo lo que vivimos.</p>
+                <p>No quiero hacer como si las discusiones o los momentos difíciles nunca hubieran pasado. Quiero que podamos aprender de ellos, entender qué nos hizo mal y esforzarnos para no volver siempre a lo mismo.</p>
+                <p>Deseo que tengamos más paciencia, confianza y ganas de escucharnos. Que podamos hablar tranquilos, reconocer nuestros errores y recordar que estamos del mismo lado.</p>
+                <p>Ojalá este año nos encuentre creciendo, cuidándonos y creando muchos momentos lindos. No espero que seamos perfectos, solo que los dos tengamos ganas de mejorar y construir algo bonito juntos.</p>
+                <p>Te amo muchísimo.</p>
+                <p><strong>Con amor,<br>Tu Gordita.</strong></p>
+            </article>
+            <div class="frenteCarta" aria-hidden="true"></div>
+            <div class="tapaCarta" aria-hidden="true"></div>
+            <button class="abrirSobre" id="abrirSobre2027" onclick="abrirCarta2027()" aria-label="Abrir la carta de 2027"><span>✦</span></button>
+        </div>
+
+        <button class="volver" id="guardarCarta2027" hidden onclick="cerrarCarta2027()">Guardar la carta</button>
+    </div>
+</section>
+
+<section class="pantalla" id="dejar2027">
+    <div class="tarjeta">
+        <h2>Dejar atrás y aprender</h2>
+        <p>No se trata de borrar lo que pasó ni de fingir que no dolió. Se trata de aprender para no quedarnos atrapados en lo mismo.</p>
+        <p>En esta hoja dejamos aquello que no queremos repetir. Tocala para soltarla y seguir adelante con lo que aprendimos.</p>
+        <div class="escenaDejar2027">
+            <button class="hojaDejar2027" id="hojaDejar2027" onclick="volarHoja2027()" aria-label="Soltar la hoja y dejar atrás lo que no queremos repetir">
+                <span class="hojaTitulo2027">Dejamos atrás...</span>
+                <span>Las peleas repetidas</span>
+                <span>Las palabras dichas desde el enojo</span>
+                <span>Los malos entendidos sin resolver</span>
+                <span class="hojaPie2027">Tocá la hoja para dejarla ir ✦</span>
+            </button>
+        </div>
+        <div class="recuerdo mensajeDejar2027" id="mensajeDejar2027" hidden>
+            <h3>Nos quedamos con lo aprendido</h3>
+            <p>Que este año no se trate de quién tiene razón, sino de cómo podemos entendernos. Que sepamos frenar, respirar, hablar y resolver juntos.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pantalla" id="propositos2027">
+    <div class="tarjeta">
+        <h2>Nuestros propósitos</h2>
+        <p>Tocá cada propósito para descubrir cómo podemos ponerlo en práctica.</p>
+        <div class="listaPropositos2027">
+            <button class="sorpresa-btn" data-mensaje="Prestar atención sin interrumpir y tratar de entender lo que siente el otro." aria-expanded="false" onclick="mostrarProposito2027(this)">Escucharnos más</button>
+            <button class="sorpresa-btn" data-mensaje="Recordar que los dos estamos aprendiendo y que no todo se resuelve de inmediato." aria-expanded="false" onclick="mostrarProposito2027(this)">Tenernos paciencia</button>
+            <button class="sorpresa-btn" data-mensaje="Expresar lo que nos pasa sin lastimarnos ni hablar desde el enojo." aria-expanded="false" onclick="mostrarProposito2027(this)">Hablar con calma</button>
+            <button class="sorpresa-btn" data-mensaje="Preguntar, aclarar los malos entendidos y no sacar conclusiones sin hablar." aria-expanded="false" onclick="mostrarProposito2027(this)">Entendernos mejor</button>
+            <button class="sorpresa-btn" data-mensaje="Hablar a tiempo de lo que nos molesta, en vez de guardarlo hasta que se haga más grande." aria-expanded="false" onclick="mostrarProposito2027(this)">No acumular enojos</button>
+            <button class="sorpresa-btn" data-mensaje="Pedir perdón cuando haga falta y demostrar con acciones que queremos mejorar." aria-expanded="false" onclick="mostrarProposito2027(this)">Reconocer nuestros errores</button>
+        </div>
+        <div class="detalleProposito2027" id="detalleProposito2027" hidden></div>
+        <p class="subtitulo">Los cambios tienen que venir de los dos, con hechos y no solamente palabras.</p>
+    </div>
+</section>
+
+<section class="pantalla" id="planes2027">
+    <div class="tarjeta">
+        <h2>Nuestros planes para 2027</h2>
+        <p>Escribí ideas, salidas y momentos que te gustaría compartir este año.</p>
+        <input id="nuevoPlan2027" type="text" maxlength="100" placeholder="Escribí una idea para este año..." aria-label="Nuevo plan para 2027">
+        <button class="boton" onclick="agregarPlan2027()">Agregar plan</button>
+        <ul class="listaPlanes2027" id="listaPlanes2027"></ul>
+        <p class="subtitulo">Cada plan puede ser algo grande o un momento simple. Lo importante es compartirlo.</p>
+    </div>
+</section>
+
+<section class="pantalla" id="compromiso2027">
+    <div class="tarjeta">
+        <h2>Un compromiso de los dos</h2>
+        <p>Este año quiero que recordemos que una relación se construye entre dos personas.</p>
+        <div class="recuerdo">
+            <p>Prometamos escucharnos incluso cuando pensemos distinto, hablar con respeto cuando algo nos duela y hacernos responsables de nuestros errores.</p>
+            <p>Que ninguno tenga que cargar solo con el esfuerzo de mejorar. Que lo que digamos se note también en nuestras acciones.</p>
+        </div>
+        <p><strong>Elegirnos también significa cuidarnos.</strong></p>
+    </div>
+</section>
+
+<section class="pantalla" id="sorpresa2027">
+    <div class="tarjeta">
+        <div class="decoracion">— ✦ —</div>
+        <h2>Una última sorpresa</h2>
+        <p>Hay algo que quiero recordarte al comenzar este año.</p>
+        <button class="boton" id="botonSorpresaFinal2027" onclick="mostrarSorpresaFinal2027()">Descubrir mi mensaje</button>
+        <div class="recuerdo" id="contenidoSorpresaFinal2027" hidden>
+            <h3>Por todos los momentos que vienen</h3>
+            <p>Ojalá que el 2027 nos regale nuevas oportunidades, muchas risas, aventuras y recuerdos. Que sepamos cuidarnos, elegirnos con ganas y demostrar con acciones que queremos que esto funcione.</p>
+            <p>Un año nuevo, una oportunidad para hacerlo mejor y muchísimas historias que todavía nos quedan por escribir.</p>
+            <p><strong>Feliz 2027, Papita. Te amo.</strong></p>
         </div>
     </div>
 </section>
@@ -1549,7 +1884,74 @@ function ir(id){
     );
 
     document.getElementById(id).classList.add('activa');
+
+    const flecha=document.getElementById('flechaVolver2027');
+
+    const paginas2027=[
+        'nuevo2027',
+        'carta2027',
+        'dejar2027',
+        'propositos2027',
+        'planes2027',
+        'compromiso2027',
+        'sorpresa2027'
+    ];
+
+    /* OCULTAR LOS ANTIGUOS BOTONES DE VOLVER */
+
+    document.querySelectorAll('.volver').forEach(boton=>{
+        const accion=boton.getAttribute('onclick')||'';
+
+        if(accion==="ir('menu')" || accion==="ir('inicio')"){
+            boton.hidden=true;
+        }
+    });
+
+    /* FLECHA PARA TODAS LAS PANTALLAS */
+
+    if(id==='inicio'){
+        flecha.hidden=true;
+    }else{
+        flecha.hidden=false;
+
+        flecha.classList.add('inicio2027');
+
+        let destino='Volver al menú';
+
+        if(id==='menu' || id==='nuevo2027'){
+            destino='Volver al inicio';
+        }else if(paginas2027.includes(id)){
+            destino='Volver al menú 2027';
+        }
+
+        flecha.setAttribute('aria-label',destino);
+        flecha.title=destino;
+    }
+
     window.scrollTo(0,0);
+}
+
+function volverDesde2027(){
+    const activa=document.querySelector('.pantalla.activa');
+
+    if(!activa) return;
+
+    const paginas2027=[
+        'carta2027',
+        'dejar2027',
+        'propositos2027',
+        'planes2027',
+        'compromiso2027',
+        'sorpresa2027'
+    ];
+
+    if(activa.id==='menu' || activa.id==='nuevo2027'){
+        ir('inicio');
+    }else if(paginas2027.includes(activa.id)){
+        ir('nuevo2027');
+    }else{
+        ir('menu');
+    }
 }
 
 /* LUCES DORADAS COLGANTES */
@@ -1582,6 +1984,7 @@ for(let i=0;i<28;i++){
 for(let i=0;i<35;i++){
     const copo=document.createElement('span');
     copo.className='copo';
+    copo.textContent='❄';
     copo.style.left=Math.random()*100+'%';
     copo.style.animationDuration=7+Math.random()*10+'s';
     copo.style.animationDelay=-Math.random()*15+'s';
@@ -1612,6 +2015,7 @@ function musica(){
 /* CUENTA REGRESIVA 2027 */
 
 const fecha2027=new Date('2027-01-01T00:00:00-03:00');
+const accesoTemporal2027=true;
 
 function actualizar2027(){
     const ahora=new Date();
@@ -1627,8 +2031,13 @@ function actualizar2027(){
         return;
     }
 
-    boton.classList.add('bloqueado');
-    estado.textContent='Bloqueado hasta las 00:00';
+    if(accesoTemporal2027){
+        boton.classList.remove('bloqueado');
+        estado.textContent='Vista previa disponible';
+    }else{
+        boton.classList.add('bloqueado');
+        estado.textContent='Bloqueado hasta las 00:00';
+    }
 
     const total=Math.floor(restante/1000);
     const dias=Math.floor(total/86400);
@@ -1643,9 +2052,9 @@ function actualizar2027(){
 }
 
 function entrar2027(){
-    if(new Date()<fecha2027) return;
+    if(new Date()<fecha2027 && !accesoTemporal2027) return;
     ir('nuevo2027');
-    celebrar();
+
 }
 
 actualizar2027();
@@ -1970,6 +2379,155 @@ function actualizar(){
 
 actualizar();
 setInterval(actualizar,1000);
+
+/* INTERACCIONES DE LA EXPERIENCIA 2027 */
+
+let carta2027EnProceso=false;
+
+function abrirCarta2027(){
+    if(carta2027EnProceso) return;
+    carta2027EnProceso=true;
+
+    const sobre=document.getElementById('envoltorio2027');
+    document.getElementById('abrirSobre2027').disabled=true;
+    document.getElementById('pistaCarta2027').hidden=true;
+    sobre.classList.add('abriendo');
+
+    setTimeout(()=>{
+        sobre.classList.add('leida');
+        document.getElementById('papelCarta2027').setAttribute('aria-hidden','false');
+        document.getElementById('guardarCarta2027').hidden=false;
+        carta2027EnProceso=false;
+    },1250);
+}
+
+function cerrarCarta2027(){
+    const sobre=document.getElementById('envoltorio2027');
+    sobre.classList.remove('abriendo','leida');
+    document.getElementById('papelCarta2027').setAttribute('aria-hidden','true');
+    document.getElementById('abrirSobre2027').disabled=false;
+    document.getElementById('pistaCarta2027').hidden=false;
+    document.getElementById('guardarCarta2027').hidden=true;
+}
+
+function volarHoja2027(){
+    const hoja=document.getElementById('hojaDejar2027');
+    if(hoja.classList.contains('volando')) return;
+    hoja.classList.add('volando');
+    hoja.disabled=true;
+    setTimeout(()=>{
+        hoja.hidden=true;
+        document.getElementById('mensajeDejar2027').hidden=false;
+        document.getElementById('mensajeDejar2027').scrollIntoView({behavior:'smooth',block:'nearest'});
+    },1250);
+}
+
+function mostrarProposito2027(boton){
+    const detalle=document.getElementById('detalleProposito2027');
+    const yaAbierto=boton.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('#propositos2027 .sorpresa-btn').forEach(item=>{
+        item.setAttribute('aria-expanded','false');
+    });
+    if(yaAbierto){
+        detalle.hidden=true;
+        detalle.textContent='';
+        return;
+    }
+    boton.setAttribute('aria-expanded','true');
+    detalle.textContent=boton.dataset.mensaje;
+    detalle.hidden=false;
+}
+
+let planes2027=[];
+try{
+    const guardados=JSON.parse(localStorage.getItem('planesPapita2027')||'[]');
+    if(Array.isArray(guardados)) planes2027=guardados.filter(plan=>typeof plan==='string');
+}catch(e){
+    planes2027=[];
+}
+
+function mostrarPlanes2027(){
+    const lista=document.getElementById('listaPlanes2027');
+    lista.innerHTML='';
+
+    planes2027.forEach((plan,index)=>{
+
+        const item=document.createElement('li');
+
+        item.style.display='flex';
+        item.style.alignItems='center';
+        item.style.justifyContent='space-between';
+        item.style.gap='10px';
+
+        const texto=document.createElement('span');
+        texto.textContent='✦ '+plan;
+
+        const boton=document.createElement('button');
+        boton.type='button';
+        boton.textContent='Eliminar';
+
+        boton.style.background='#852c42';
+        boton.style.color='#fff4ee';
+        boton.style.border='none';
+        boton.style.borderRadius='8px';
+        boton.style.padding='8px 12px';
+        boton.style.cursor='pointer';
+
+        boton.onclick=()=>{
+
+        
+            const anteriores=[...planes2027];
+
+            planes2027.splice(index,1);
+
+            try{
+                localStorage.setItem(
+                    'planesPapita2027',
+                    JSON.stringify(planes2027)
+                );
+            }catch(e){
+                planes2027=anteriores;
+                alert('No se pudo eliminar el plan.');
+                return;
+            }
+
+            mostrarPlanes2027();
+        };
+
+        item.appendChild(texto);
+        item.appendChild(boton);
+        lista.appendChild(item);
+
+    });
+}
+
+function agregarPlan2027(){
+    const campo=document.getElementById('nuevoPlan2027');
+    const plan=campo.value.trim();
+    if(!plan) return;
+    planes2027.push(plan);
+    try{
+        localStorage.setItem('planesPapita2027',JSON.stringify(planes2027));
+    }catch(e){
+        alert('No se pudo guardar el plan en este navegador.');
+        planes2027.pop();
+        return;
+    }
+    campo.value='';
+    mostrarPlanes2027();
+}
+
+document.getElementById('nuevoPlan2027').addEventListener('keydown',e=>{
+    if(e.key==='Enter') agregarPlan2027();
+});
+mostrarPlanes2027();
+
+function mostrarSorpresaFinal2027(){
+    document.getElementById('contenidoSorpresaFinal2027').hidden=false;
+    document.getElementById('botonSorpresaFinal2027').hidden=true;
+    celebrar();
+    document.getElementById('contenidoSorpresaFinal2027').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 
 /* FUEGOS SUAVES AL ENTRAR EN 2027 */
 

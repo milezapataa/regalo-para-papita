@@ -2150,6 +2150,25 @@ textarea{min-height:100px;resize:vertical}
 /* CAMBIAR DE PANTALLA */
 
 function ir(id){
+
+    // BLOQUEAR EL ACCESO A 2027 HASTA MEDIANOCHE
+    const paginas2027Bloqueadas = [
+        'nuevo2027',
+        'carta2027',
+        'dejar2027',
+        'propositos2027',
+        'planes2027',
+        'compromiso2027',
+        'sorpresa2027'
+    ];
+
+    if (
+        paginas2027Bloqueadas.includes(id) &&
+        new Date() < fecha2027
+    ) {
+        return;
+    }
+
         if(id!=='secreto'){
         clearTimeout(temporizadorMensajeSecreto);
 
@@ -2318,7 +2337,7 @@ function musica(){
 
 /* CUENTA REGRESIVA 2027 */
 
-const fecha2027=new Date('2027-01-01T00:00:00-03:00');
+const fecha2027 = new Date('2027-01-01T00:00:00-03:00');
 const accesoTemporal2027=false;
 
 function actualizar2027(){
